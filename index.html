@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2学期末テスト対策ポータル（生物・英アド）</title>
+  <title>英コミュ 2学期末テスト対策ポータル（Lesson 11・18・22）</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -12,10 +12,10 @@
       --border: #2a3958;
       --text: #e2e8f0;
       --muted: #94a3b8;
-      --bio: #34d399;
-      --bio-soft: rgba(52, 211, 153, 0.14);
-      --eng: #38bdf8;
-      --eng-soft: rgba(56, 189, 248, 0.14);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
       --amber: #fbbf24;
       --amber-soft: rgba(251, 191, 36, 0.12);
       --rose: #fb7185;
@@ -38,149 +38,79 @@
     #home-screen {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 15%, rgba(52, 211, 153, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.15), transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(52, 211, 153, 0.13), transparent 42%),
         var(--bg);
-      padding: 40px 16px 60px;
+      padding: 36px 16px 60px;
     }
 
-    .home-wrap {
-      max-width: 880px;
-      margin: 0 auto;
-    }
+    .home-wrap { max-width: 920px; margin: 0 auto; }
 
-    .hero {
-      text-align: center;
-      margin-bottom: 34px;
-    }
-
+    .hero { text-align: center; margin-bottom: 28px; }
     .hero-tag {
       display: inline-block;
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      margin-bottom: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      margin-bottom: 10px;
     }
-
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 4vw, 2.1rem);
       color: #f8fafc;
-      line-height: 1.3;
     }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
 
     .portal-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
     }
 
     .portal-card {
-      background: rgba(19, 28, 49, 0.9);
+      background: rgba(19, 28, 49, 0.92);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 22px;
+      border-radius: 16px;
+      padding: 20px;
       cursor: pointer;
       text-align: left;
       color: inherit;
       font-family: inherit;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
+    .portal-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .portal-card.green:hover { border-color: var(--green); }
+    .portal-card.amber:hover { border-color: var(--amber); }
 
-    .portal-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-    }
+    .p-tag { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+    .portal-card.green .p-tag { color: var(--green); }
+    .portal-card.amber .p-tag { color: var(--amber); }
 
-    .portal-card.bio:hover { border-color: var(--bio); }
-    .portal-card.eng:hover { border-color: var(--eng); }
-
-    .p-icon {
-      font-size: 2rem;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .p-title {
-      font-size: 1.28rem;
-      font-weight: 800;
-      margin: 0 0 6px;
-    }
-
-    .portal-card.bio .p-title { color: var(--bio); }
-    .portal-card.eng .p-title { color: var(--eng); }
-
-    .p-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-
-    .p-features {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    .p-features li { margin-bottom: 4px; }
-
+    .p-title { margin: 4px 0; font-size: 1.15rem; font-weight: 800; color: #f8fafc; }
+    .p-sub { margin: 0; font-size: 0.86rem; color: var(--muted); }
     .p-footer {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding-top: 12px;
+      align-items: center;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
+      color: var(--accent);
     }
+    .portal-card.green .p-footer { color: var(--green); }
+    .portal-card.amber .p-footer { color: var(--amber); }
 
-    .p-badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-    }
-
-    .portal-card.bio .p-badge {
-      background: var(--bio-soft);
-      color: var(--bio);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-    }
-
-    .portal-card.eng .p-badge {
-      background: var(--eng-soft);
-      color: var(--eng);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .home-note {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      background: rgba(19, 28, 49, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-    }
-
-    /* ===== 共通ヘッダー・コンテンツ ===== */
-    .sub-header {
+    /* ===== メイン画面 ===== */
+    header.sub-header {
       position: sticky;
       top: 0;
       z-index: 20;
@@ -190,10 +120,7 @@
       padding: 12px 16px 10px;
     }
 
-    .header-inner {
-      max-width: 980px;
-      margin: 0 auto;
-    }
+    .header-inner { max-width: 980px; margin: 0 auto; }
 
     .title-row {
       display: flex;
@@ -204,12 +131,7 @@
       margin-bottom: 10px;
     }
 
-    .title-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .title-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .home-btn {
       background: var(--surface-2);
@@ -222,40 +144,19 @@
       cursor: pointer;
     }
 
-    .home-btn:hover { border-color: #94a3b8; }
-
-    .sub-header h2 {
-      margin: 0;
-      font-size: 1.08rem;
-      color: #f8fafc;
-    }
+    .sub-header h2 { margin: 0; font-size: 1.05rem; color: #f8fafc; }
 
     .badge {
-      display: inline-block;
       font-size: 0.78rem;
       padding: 3px 10px;
       border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       font-weight: 600;
     }
 
-    .bio-theme .badge {
-      background: var(--bio-soft);
-      color: var(--bio);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-    }
-
-    .eng-theme .badge {
-      background: var(--eng-soft);
-      color: var(--eng);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .tab-btn, .action-btn {
       border: 1px solid var(--border);
@@ -265,20 +166,12 @@
       border-radius: 8px;
       font-size: 0.83rem;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .bio-theme .tab-btn.active {
-      background: var(--bio);
-      color: #064e3b;
-      border-color: var(--bio);
-      font-weight: 700;
-    }
-
-    .eng-theme .tab-btn.active {
-      background: var(--eng);
+    .tab-btn.active {
+      background: var(--accent);
       color: #082f49;
-      border-color: var(--eng);
+      border-color: var(--accent);
       font-weight: 700;
     }
 
@@ -288,17 +181,7 @@
       border-color: rgba(251, 191, 36, 0.35);
     }
 
-    .action-btn.blue {
-      background: var(--surface-2);
-      color: var(--eng);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 18px 16px 64px;
-    }
+    main { max-width: 980px; margin: 0 auto; padding: 18px 16px 64px; }
 
     .card {
       background: var(--surface);
@@ -307,7 +190,6 @@
       padding: 18px;
       margin-bottom: 18px;
     }
-
     .card.hidden { display: none; }
 
     .sec-header {
@@ -321,10 +203,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .sec-title { margin: 0; font-size: 1.12rem; }
-    .bio-theme .sec-title { color: var(--bio); }
-    .eng-theme .sec-title { color: var(--eng); }
-
+    .sec-title { margin: 0; font-size: 1.12rem; color: var(--accent); }
     .sec-meta { font-size: 0.82rem; color: var(--muted); }
 
     .check-label {
@@ -338,102 +217,39 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
+    .check-label input { width: 16px; height: 16px; accent-color: var(--green); }
 
-    .check-label input { width: 16px; height: 16px; accent-color: var(--bio); }
-
-    /* ===== 生物用ブロック ===== */
-    .topic-block {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .summary-copy {
+      background: var(--green-soft);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 14px;
     }
-
-    .topic-block h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-      color: var(--eng);
-    }
-
-    .topic-block ul { margin: 6px 0 0; padding-left: 20px; }
-    .topic-block li { margin-bottom: 6px; font-size: 0.93rem; }
-
-    .kw {
-      color: #fde047;
-      font-weight: 700;
-      background: rgba(250, 204, 21, 0.14);
-      padding: 0 5px;
-      border-radius: 4px;
-      border-bottom: 1px dashed rgba(250, 204, 21, 0.6);
-    }
-
-    body.hide-kw .kw {
-      color: transparent;
-      background: #334155;
-      border-bottom-color: #64748b;
-      user-select: none;
-    }
-
-    .why-box {
-      background: var(--eng-soft);
-      border-left: 4px solid var(--eng);
-      padding: 9px 12px;
-      border-radius: 0 8px 8px 0;
-      margin-top: 10px;
-      font-size: 0.9rem;
-    }
-
-    .calc-box {
-      background: var(--amber-soft);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 10px;
+    .summary-copy h3 { margin: 0 0 8px; font-size: 1rem; color: var(--green); }
+    .summary-text {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 12px 14px;
-      margin-top: 10px;
-      font-size: 0.91rem;
-    }
-
-    .warn-box {
-      background: var(--rose-soft);
-      border-left: 4px solid var(--rose);
-      padding: 9px 12px;
-      border-radius: 0 8px 8px 0;
-      margin-top: 10px;
-      font-size: 0.9rem;
-    }
-
-    /* ===== 英語用ブロック ===== */
-    .summary-box {
-      background: var(--eng-soft);
-      border-left: 4px solid var(--eng);
-      padding: 10px 14px;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 16px;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #f8fafc;
     }
 
     .para-list { display: flex; flex-direction: column; gap: 10px; }
-
     .para-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
-      font-size: 0.94rem;
     }
-
-    .para-num {
-      display: inline-block;
-      font-weight: 700;
-      color: var(--eng);
-      margin-bottom: 4px;
-    }
+    .para-num { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
 
     .sent-pair {
       padding: 8px 0;
       border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
     }
-
     .sent-pair:last-child { border-bottom: none; padding-bottom: 0; }
 
     .en-line {
@@ -443,73 +259,39 @@
       line-height: 1.55;
       margin-bottom: 3px;
     }
-
-    .ja-line {
-      color: #cbd5e1;
-      font-size: 0.9rem;
-      line-height: 1.65;
-    }
-
+    .ja-line { color: #cbd5e1; font-size: 0.9rem; line-height: 1.65; }
     body.hide-ja .ja-line { display: none; }
-
-    .ul {
-      color: var(--amber);
-      font-weight: 600;
-      text-decoration: underline;
-      text-decoration-color: rgba(251, 191, 36, 0.5);
-      text-underline-offset: 3px;
-    }
 
     .qa-box {
       background: #0f172a;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
+      margin-top: 10px;
     }
-
-    .qa-content { display: none; margin-top: 8px; font-size: 0.92rem; }
-    .qa-content.open { display: block; }
-    .qa-content ol { margin: 0; padding-left: 20px; }
-    .qa-content li { margin-bottom: 6px; }
-
-    .point-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .chip {
-      background: var(--amber-soft);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fde68a;
-      padding: 5px 10px;
+    .qa-toggle {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 5px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
     }
+    .qa-content { display: none; margin-top: 8px; font-size: 0.91rem; }
+    .qa-content.open { display: block; }
+    .qa-content ol, .qa-content ul { margin: 0; padding-left: 20px; }
+    .qa-content li { margin-bottom: 5px; }
 
-    .teacher-box {
-      background: rgba(251, 191, 36, 0.07);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 10px;
-      padding: 12px 14px;
+    .warn-box {
+      background: var(--rose-soft);
+      border-left: 4px solid var(--rose);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
       margin-top: 12px;
-      font-size: 0.91rem;
+      font-size: 0.9rem;
     }
-
-    .teacher-box ul { margin: 6px 0 0; padding-left: 18px; }
-    .teacher-box li { margin-bottom: 5px; }
-
-    /* ===== 共通テーブル・クイズ ===== */
-    table.mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 0.86rem;
-    }
-
-    table.mini-table th, table.mini-table td {
-      border: 1px solid var(--border);
-      padding: 6px 8px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    table.mini-table th { background: var(--surface); color: var(--eng); }
 
     .quiz-item {
       background: var(--surface-2);
@@ -518,21 +300,8 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-
     .quiz-q { font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
     .quiz-choices { font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
-
-    .qa-toggle {
-      background: var(--bio-soft);
-      color: var(--bio);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
     .quiz-ans {
       display: none;
       margin-top: 8px;
@@ -542,7 +311,6 @@
       border: 1px solid rgba(52, 211, 153, 0.35);
       font-size: 0.9rem;
     }
-
     .quiz-ans.open { display: block; }
 
     code {
@@ -553,8 +321,7 @@
       font-size: 0.88em;
       color: #bae6fd;
     }
-
-    .warn { color: var(--rose); font-weight: 600; }
+    h3 { font-size: 1rem; margin: 18px 0 8px; color: #f1f5f9; }
   </style>
 </head>
 <body>
@@ -563,996 +330,458 @@
   <section id="home-screen" class="screen active">
     <div class="home-wrap">
       <div class="hero">
-        <div class="hero-tag">2学期末テスト対策ポータル</div>
-        <h1>📚 生物・英アド 直前対策まとめ</h1>
-        <p>学習したい科目をタップしてスタート（スマホでもPCでも1ファイルで動きます）</p>
+        <div class="hero-tag">BIG DIPPER III ／ 2学期末テスト対策</div>
+        <h1>📘 英コミュ 期末テスト対策ポータル</h1>
+        <p>Lesson 11・18・22 の対訳、ワークブック解答チェック、提出用日本語要約、予想問題45選</p>
       </div>
 
       <div class="portal-grid">
-        <button class="portal-card bio" onclick="openSubject('bio')">
+        <button class="portal-card green" onclick="openTab('summary')">
           <div>
-            <div class="p-icon">🧬</div>
-            <h2 class="p-title">生物（1章・7章）</h2>
-            <p class="p-sub">数研出版『生物』第1章 進化 ／ 第7章 生態系</p>
-            <ul class="p-features">
-              <li>仕組み・原理からの徹底解説</li>
-              <li>ハーディ=ワインベルグ・分子時計・標識再捕法・物質生産の計算手順</li>
-              <li>「重要語句を隠す」穴埋めモード</li>
-              <li><strong>予想問題・一問一答 60選</strong></li>
-            </ul>
+            <div class="p-tag">提出プリント用</div>
+            <h2 class="p-title">✍️ 日本語要約まとめ（L18・L22・L11）</h2>
+            <p class="p-sub">プリントの枠サイズに合わせてそのまま書ける日本語要約セット</p>
           </div>
-          <div class="p-footer">
-            <span class="p-badge" id="home-bio-badge">確認済み 0 / 5</span>
-            <span>開く →</span>
-          </div>
+          <div class="p-footer"><span>すぐ見る</span><span>→</span></div>
         </button>
 
-        <button class="portal-card eng" onclick="openSubject('eng')">
+        <button class="portal-card" onclick="openTab('l11')">
           <div>
-            <div class="p-icon">📘</div>
-            <h2 class="p-title">英語（英アド）</h2>
-            <p class="p-sub">Concerto No.1 Section 9 〜 13</p>
-            <ul class="p-features">
-              <li>全セクション 1文ずつの対訳（日本語訳オン/オフ可）</li>
-              <li>テキスト設問の解答・根拠まとめ</li>
-              <li>先生目線の指示語・文法ポイント＋Sec.13 <code>it</code>/<code>that</code> 完全攻略</li>
-              <li><strong>予想問題 50選</strong></li>
-            </ul>
+            <div class="p-tag">Lesson 11</div>
+            <h2 class="p-title">🏛️ Art on Display</h2>
+            <p class="p-sub">美術館パンフレット読み取り・教科書問1〜6・ワークブックp.23</p>
           </div>
-          <div class="p-footer">
-            <span class="p-badge" id="home-eng-badge">確認済み 0 / 6</span>
-            <span>開く →</span>
-          </div>
+          <div class="p-footer"><span>開く</span><span>→</span></div>
         </button>
-      </div>
 
-      <div class="home-note">
-        💡 チェック状態はこの端末のブラウザに自動保存されます。直前の「赤字隠し」「日本語訳隠し」テストに活用してください！
+        <button class="portal-card" onclick="openTab('l18')">
+          <div>
+            <div class="p-tag">Lesson 18</div>
+            <h2 class="p-title">👟 The Shoe That Grows</h2>
+            <p class="p-sub">ケント・リーの靴（全7段落対訳・設問・ワークブックp.43, 45）</p>
+          </div>
+          <div class="p-footer"><span>開く</span><span>→</span></div>
+        </button>
+
+        <button class="portal-card" onclick="openTab('l22')">
+          <div>
+            <div class="p-tag">Lesson 22</div>
+            <h2 class="p-title">✊ Harriet Tubman</h2>
+            <p class="p-sub">地下鉄道・南北戦争（全8段落対訳・設問・ワークブックp.61, 63, 65）</p>
+          </div>
+          <div class="p-footer"><span>開く</span><span>→</span></div>
+        </button>
+
+        <button class="portal-card amber" onclick="openTab('quiz')">
+          <div>
+            <div class="p-tag">直前テスト演習</div>
+            <h2 class="p-title">🎯 予想問題 45選</h2>
+            <p class="p-sub">単語・熟語・文法・内容一致のテスト想定ドリル</p>
+          </div>
+          <div class="p-footer"><span>挑戦する</span><span>→</span></div>
+        </button>
+
+        <button class="portal-card" onclick="openTab('all')">
+          <div>
+            <div class="p-tag">一括表示</div>
+            <h2 class="p-title">📚 すべてまとめて見る</h2>
+            <p class="p-sub">全レッスンと予想問題を1ページでまとめて確認</p>
+          </div>
+          <div class="p-footer"><span id="home-badge">確認済み 0 / 5</span><span>→</span></div>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- ================= 生物画面 ================= -->
-  <section id="bio-screen" class="screen bio-theme">
-    <div class="sub-header">
+  <!-- ================= コンテンツ画面 ================= -->
+  <section id="main-screen" class="screen">
+    <header class="sub-header">
       <div class="header-inner">
         <div class="title-row">
           <div class="title-left">
             <button class="home-btn" onclick="goHome()">🏠 タイトルへ</button>
-            <h2>🧬 生物 2学期末テスト対策（1章：進化 ／ 7章：生態系）</h2>
+            <h2>📘 英コミュ（BIG DIPPER III）対策</h2>
           </div>
-          <span class="badge" id="bio-progress-badge">確認済み 0 / 5</span>
+          <span class="badge" id="progress-badge">確認済み 0 / 5</span>
         </div>
         <div class="controls">
-          <button class="tab-btn active" data-scope="bio" data-target="all">すべて</button>
-          <button class="tab-btn" data-scope="bio" data-target="c1a">1章① 生命誕生・系統</button>
-          <button class="tab-btn" data-scope="bio" data-target="c1b">1章② 進化機構・計算・人類</button>
-          <button class="tab-btn" data-scope="bio" data-target="c7a">7章① 個体群・群集</button>
-          <button class="tab-btn" data-scope="bio" data-target="c7b">7章② 物質生産・循環・環境</button>
-          <button class="tab-btn" data-scope="bio" data-target="bio-quiz">🎯 予想問題60選</button>
-          <button class="action-btn blue" id="bio-toggle-kw">重要語句を隠す</button>
-          <button class="action-btn secondary" id="bio-toggle-all">答えをすべて開く</button>
+          <button class="tab-btn" data-target="all">すべて</button>
+          <button class="tab-btn" data-target="summary">✍️ 日本語要約</button>
+          <button class="tab-btn" data-target="l11">L11 美術館</button>
+          <button class="tab-btn" data-target="l18">L18 靴</button>
+          <button class="tab-btn" data-target="l22">L22 タブマン</button>
+          <button class="tab-btn" data-target="quiz">🎯 予想問題45選</button>
+          <button class="action-btn secondary" id="toggle-ja">日本語訳を隠す</button>
+          <button class="action-btn secondary" id="toggle-all">答えをすべて開く</button>
         </div>
       </div>
-    </div>
+    </header>
 
     <main>
-      <section class="card" data-scope="bio" data-section="c1a">
+      <!-- 提出用プリント：日本語要約 -->
+      <section class="card" data-section="summary">
         <div class="sec-header">
           <div>
-            <h2 class="sec-title">1章①：生命の起源・細胞内共生説・地質時代・系統分類</h2>
-            <div class="sec-meta">数研出版『生物』第1章（生物の進化）前半</div>
+            <h2 class="sec-title">✍️ 提出プリント「B. 学んだ Lesson の内容を日本語でまとめなさい。」</h2>
+            <div class="sec-meta">プリントの枠の大きさに合わせた要約例（そのまま使えます）</div>
           </div>
-          <label class="check-label"><input type="checkbox" class="bio-check" data-id="c1a"> 復習完了</label>
+          <label class="check-label"><input type="checkbox" class="done-check" data-id="summary"> 記入完了</label>
         </div>
 
-        <div class="topic-block">
-          <h3>1. 化学進化とRNAワールド</h3>
-          <ul>
-            <li><strong>オパーリンの仮説</strong>：原始地球の海で、無機物から有機物、さらに生命が誕生した（<span class="kw">化学進化</span>）。</li>
-            <li><strong>ミラーの実験</strong>：原始大気（<span class="kw">CH₄・NH₃・H₂O・H₂</span>／酸素 O₂ はほぼ無し）を再現し、放電（雷）を与えて<span class="kw">アミノ酸</span>などの有機物を合成した。</li>
-            <li><strong>最初の生物</strong>：酸素のない海で周囲の有機物を食べる<span class="kw">嫌気性・従属栄養</span>の原核生物。その後、光合成を行う<span class="kw">シアノバクテリア</span>が現れて酸素を放出し、大気中の酸素が増えた。</li>
-            <li><strong>RNAワールド仮説</strong>：現在、DNAは「遺伝情報の保存」、タンパク質（酵素）は「化学反応の触媒」を分業しているが、RNAはその両方（触媒＝<span class="kw">リボザイム</span>）を1人でこなせるため、最初はRNAが主役だったと考えられる。</li>
-          </ul>
-          <div class="why-box">
-            <strong>💡 なぜ原始大気に酸素がなかったのか？</strong><br>
-            酸素があると強い酸化作用でせっかくできた有機物が分解されてしまうから。シアノバクテリアが放出した酸素はまず海中の鉄イオンと結びついて<span class="kw">縞状鉄鉱床</span>を作り、その後大気へ出て<span class="kw">オゾン層</span>を形成し、生物の上陸を可能にした。
+        <div class="summary-copy">
+          <h3>📄 Lesson 18「The Shoe That Grows」（プリント1枚目・7行枠向け／約220字）</h3>
+          <div class="summary-text">
+            アフリカの農村部では、家事の手伝いや学校までの距離、足に合った丈夫な靴がないことなどから、無償の初等教育が始まっても通学できない子どもが多い。靴がないと遠くまで歩けず、地面から寄生虫に感染する危険もある。これを見たアメリカ人牧師ケントン・リーは、成長に合わせてサイズを調節でき、丈夫な革とゴムで少なくとも5年間履ける靴を考案し、無料で配ることにした。このようなシンプルなアイデアが複雑な問題を解決し、子どもたちの未来を広げる力になる。
           </div>
         </div>
 
-        <div class="topic-block">
-          <h3>2. 細胞内共生説（マーギュリス）</h3>
-          <ul>
-            <li>大型の嫌気性原核生物が、酸素呼吸できる<span class="kw">好気性細菌</span>を取り込み → <span class="kw">ミトコンドリア</span>へ。</li>
-            <li>さらに光合成できる<span class="kw">シアノバクテリア</span>を取り込み → <span class="kw">葉緑体</span>へ（植物・藻類の祖先）。</li>
-          </ul>
-          <div class="why-box">
-            <strong>★ テスト超頻出！共生説の3大証拠</strong>
-            <ol style="margin:4px 0 0; padding-left:20px;">
-              <li><strong>二重膜構造</strong>：内膜は元の細菌の細胞膜、外膜は取り込んだ宿主の細胞膜に由来。</li>
-              <li><strong>独自の環状DNA</strong>：核DNAとは別に、原核生物と同じ環状のDNAを持ち、独自に分裂・増殖する。</li>
-              <li><strong>リボソームの性質</strong>：大きさ（70S）や抗生物質への反応が、真核細胞の細胞質（80S）ではなく<strong>真正細菌と同じ</strong>。</li>
+        <div class="summary-copy">
+          <h3>📄 Lesson 22「Harriet Tubman」（プリント2枚目・約15行の大きい枠向け／約410字）</h3>
+          <div class="summary-text">
+            現在アメリカで紙幣に載せる運動が起きている黒人女性ハリエット・タブマンは、1820年頃に南部メリーランド州で奴隷の子として生まれた。当時南部では奴隷制が合法で、黒人は財産として売買され過酷な労働を強いられていた。1849年に所有者が亡くなると、彼女は奴隷制が実質的に廃止されていた北部への逃亡を決意し、逃亡奴隷を助ける「地下鉄道」の支援によってフィラデルフィアへ逃れ、初めて自由を手にした。その後彼女は、南部に残る仲間を救うため危険を承知で「車掌」として地下鉄道に加わり、40歳頃までに約20回も南部へ戻って多くの奴隷を救出した。1861年に南北戦争が始まると料理人や看護師として北軍を支援し、1863年の奴隷解放宣言を経て1865年に北軍が勝利し奴隷制は全土で廃止された。彼女は1913年に亡くなるまで、虐げられた黒人や女性の権利のために戦い続けた。
+          </div>
+        </div>
+
+        <div class="summary-copy">
+          <h3>📄 Lesson 11「Art on Display」（おまけ：美術館パンフレット／約190字）</h3>
+          <div class="summary-text">
+            ニューヨークの世界美術館では、1階で企画展（現在は『20世紀の20の眼』、次回は『シェイクスピアとはだれだったのか？』）が開かれ、2・3階ではギリシャ・ローマ芸術、アジア・アメリカ芸術、ヨーロッパ絵画、楽器の4つの常設展を見ることができる。毎月第1日曜日は全員入館無料で、65歳以上・学生・12歳未満の割引もある。また、写真撮影は1階の企画展のみフラッシュ・照明なしで許可されており、常設展は撮影禁止である。
+          </div>
+        </div>
+      </section>
+
+      <!-- Lesson 11 -->
+      <section class="card" data-section="l11">
+        <div class="sec-header">
+          <div>
+            <h2 class="sec-title">Lesson 11：Art on Display（美術館パンフレット）</h2>
+            <div class="sec-meta">教科書・ワークブック p.23</div>
+          </div>
+          <label class="check-label"><input type="checkbox" class="done-check" data-id="l11"> 復習完了</label>
+        </div>
+
+        <h3>📖 パンフレットの重要ポイント（訳＆整理）</h3>
+        <div class="para-list">
+          <div class="para-item">
+            <div class="para-num">1階：Current / Upcoming Exhibition（企画展）</div>
+            <div class="sent-pair"><div class="en-line">Twenty Eyes in the 20th Century—Between the Wars [August 22 - October 18]</div><div class="ja-line">現在の企画展『20世紀の20の眼―2つの世界大戦の間で』［8/22〜10/18］：10人の写真家の目を通して見た2つの世界大戦の記録。</div></div>
+            <div class="sent-pair"><div class="en-line">Upcoming Exhibition—Who was Shakespeare? [October 24 - December 27]</div><div class="ja-line">次回の企画展『シェイクスピアとはだれだったのか？』［10/24〜12/27］</div></div>
+          </div>
+          <div class="para-item">
+            <div class="para-num">2・3階：Permanent Exhibitions（常設展）</div>
+            <div class="sent-pair"><div class="en-line">Section 1 (2nd Floor): Greek and Roman Art / Section 2 (2nd Floor): Arts of Asia and the Americas</div><div class="ja-line">2階：セクション1「ギリシャ・ローマ芸術（彫刻・装飾品）」／ セクション2「アジア・アメリカの芸術（中国の工芸品・日本の浮世絵・南米の装飾品）」</div></div>
+            <div class="sent-pair"><div class="en-line">Section 3 (3rd Floor): European Paintings / Section 4 (3rd Floor): Musical Instruments</div><div class="ja-line">3階：セクション3「ヨーロッパの絵画（ルネサンス〜現代）」／ セクション4「楽器（世界最古のピアノなど）」</div></div>
+          </div>
+          <div class="para-item">
+            <div class="para-num">開館時間・入場料・撮影ルール</div>
+            <div class="sent-pair"><div class="en-line">Tue–Thu 10:00 a.m.–5:00 p.m. / Fri–Sat 9:00 a.m.–9:00 p.m. / Sun 9:00 a.m.–8:00 p.m.</div><div class="ja-line">火〜木 10:00〜17:00 ／ 金・土 9:00〜21:00 ／ 日 9:00〜20:00（※月曜は休館）</div></div>
+            <div class="sent-pair"><div class="en-line">Adults $25 / Seniors (65+) $17 / Students $12 / Children under 12 Free</div><div class="ja-line">大人$25 / シニア(65歳以上)$17 / 学生$12 / 12歳未満(大人同伴)無料。<strong>毎月第1日曜は全員無料</strong>。</div></div>
+            <div class="sent-pair"><div class="en-line">Photography is permitted in the current exhibition (no flash/lighting). Not permitted in permanent exhibitions.</div><div class="ja-line">写真撮影は<strong>企画展のみ可</strong>（フラッシュ・照明は不可）。<strong>常設展は撮影禁止</strong>。</div></div>
+          </div>
+        </div>
+
+        <h3>✅ 教科書 Comprehension（問1〜6）＆ ワークブック p.23 答え</h3>
+        <div class="qa-box">
+          <button class="qa-toggle">答え・根拠を見る</button>
+          <div class="qa-content">
+            <strong>【教科書 Comprehension（木曜 15:00 来館）】</strong>
+            <ol>
+              <li>合計入場料：<code>$17 (68歳) + $25 (39歳) + $12 (17歳学生) + $0 (11歳)</code> ＝ <strong>$54</strong></li>
+              <li>閉館まで：木曜は5:00 p.m.閉館なので、3:00 p.m.から <strong>2 hours</strong></li>
+              <li>まだ始まっていない展示：<strong>a. Who was Shakespeare?</strong>（10/24〜12/27）</li>
+              <li>それぞれの興味：a. Alfred → <strong>Current Exhibition (Twenty Eyes...)</strong>（写真好き）／ b. Dorothy → <strong>Section 2</strong>（アジア・日本画）／ c. Laura → <strong>Section 1</strong>（彫刻）／ d. Tony → <strong>Section 4</strong>（楽器・ピアノ）</li>
+              <li>Alfredが写真を撮れる階：<strong>1st Floor</strong>（Current Exhibition）</li>
+              <li>一番安く済む日：<strong>The first Sunday of every month</strong>（毎月第1日曜日＝全員無料）</li>
             </ol>
-          </div>
-        </div>
-
-        <div class="topic-block">
-          <h3>3. 地質時代と生物の変遷</h3>
-          <table class="mini-table">
-            <tr><th>時代</th><th>主なできごと・生物</th><th>示準化石</th></tr>
-            <tr><td><strong>先カンブリア時代</strong><br>（〜約5.4億年前）</td><td>シアノバクテリア（O₂放出・ストロマトライト）、多細胞で硬い殻を持たない<span class="kw">エディアカラ生物群</span>。</td><td>—</td></tr>
-            <tr><td><strong>古生代</strong><br>（5.4億〜2.5億年前）</td><td><span class="kw">カンブリア爆発</span>（硬い殻・眼を持つ多様な動物が一気に出現、バージェス動物群）→ オゾン層形成 → シダ植物・節足動物・両生類が上陸。</td><td><span class="kw">三葉虫</span>、フズリナ</td></tr>
-            <tr><td><strong>中生代</strong><br>（2.5億〜6600万年前）</td><td>裸子植物・爬虫類（恐竜）が繁栄。鳥類（始祖鳥）・哺乳類・被子植物が出現。末尾に巨大隕石等で大量絶滅。</td><td><span class="kw">アンモナイト</span>、恐竜</td></tr>
-            <tr><td><strong>新生代</strong><br>（6600万年前〜現在）</td><td>被子植物・鳥類・哺乳類が<span class="kw">適応放散</span>して繁栄。人類（約700万年前〜）が出現。</td><td><span class="kw">ビカリア</span>、ナウマンゾウ</td></tr>
-          </table>
-        </div>
-
-        <div class="topic-block">
-          <h3>4. 進化の証拠 ＆ 3ドメイン説・5界説</h3>
-          <ul>
-            <li><strong>進化の証拠</strong>：
-              <ul>
-                <li><span class="kw">相同器官</span>：基本構造（由来）は同じだが働きが違う（例：ヒトの腕・クジラのひれ・コウモリの翼・鳥の翼）。</li>
-                <li><span class="kw">相似器官</span>：由来は違うが同じ環境に適応して同じ働きになった（例：昆虫の翅 vs 鳥の翼）。これを<span class="kw">収斂（しゅうれん）進化</span>という。</li>
-                <li><span class="kw">痕跡器官</span>：進化の過程で退化し、機能しなくなった器官（例：クジラの腰骨、ヒトの尾骨・盲腸の虫垂）。</li>
-              </ul>
-            </li>
-            <li><strong>ウーズの3ドメイン説</strong>（rRNAの塩基配列に基づく分類）：<span class="kw">真正細菌</span>ドメイン・<span class="kw">古細菌（アーキア）</span>ドメイン・<span class="kw">真核生物</span>ドメイン。</li>
-            <li><strong>ホイタッカーの5界説</strong>：モネラ界（原核）・原生生物界（単細胞真核＋コンブ/ワカメ等の藻類）・菌界（キノコ/カビ/酵母）・植物界・動物界。</li>
-          </ul>
-          <div class="warn-box">
-            <strong>⚠️ テストひっかけポイント！</strong><br>
-            ① <strong>古細菌（アーキア）</strong>は核膜を持たない原核生物だが、系統的には真正細菌より<strong>真核生物に近い</strong>！<br>
-            ② <strong>コンブ・ワカメ</strong>（多細胞の藻類）は植物界ではなく<strong>原生生物界</strong>！<strong>キノコ</strong>は植物界ではなく<strong>菌界</strong>！<br>
-            ③ 分類の階層（広い→狭い）：<code>ドメイン ＞ 界 ＞ 門 ＞ 綱 ＞ 目 ＞ 科 ＞ 属 ＞ 種</code>。同じ「属」なら、それより上の階級（科・目・綱・門・界）はすべて同じ！
+            <hr style="border-color:var(--border); margin:10px 0;">
+            <strong>【ワークブック p.23】</strong>
+            <ul>
+              <li>B 1. (1) <code>current</code> ／ (2) <code>2nd</code> ／ (3) <code>10</code></li>
+              <li>B 2. Summary：ア <code>1</code> ／ イ <code>次回の</code> ／ ウ <code>常設</code> ／ エ <code>ギリシャ</code> ／ オ <code>アジア</code> ／ カ <code>3</code> ／ キ <code>絵画</code> ／ ク <code>楽器</code> ／ ケ <code>無料</code> ／ コ <code>企画</code> ／ サ <code>照明</code> ／ シ <code>常設</code></li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section class="card" data-scope="bio" data-section="c1b">
+      <!-- Lesson 18 -->
+      <section class="card" data-section="l18">
         <div class="sec-header">
           <div>
-            <h2 class="sec-title">1章②：進化の仕組み・ハーディ=ワインベルグ・分子時計・人類</h2>
-            <div class="sec-meta">数研出版『生物』第1章（生物の進化）後半・計算重点</div>
+            <h2 class="sec-title">Lesson 18：The Shoe That Grows</h2>
+            <div class="sec-meta">教科書・ワークブック p.43, 45（382 words）</div>
           </div>
-          <label class="check-label"><input type="checkbox" class="bio-check" data-id="c1b"> 復習完了</label>
+          <label class="check-label"><input type="checkbox" class="done-check" data-id="l18"> 復習完了</label>
         </div>
 
-        <div class="topic-block">
-          <h3>1. ハーディ=ワインベルグの法則（進化しない条件）</h3>
-          <p style="margin:4px 0;">対立遺伝子 A（頻度 <i>p</i>）と a（頻度 <i>q</i>）があるとき（<i>p</i> + <i>q</i> = 1）、次世代の遺伝子型比は：</p>
-          <p style="margin:6px 0; font-size:1.05rem;"><strong><code>AA : Aa : aa = p² : 2pq : q²</code></strong>（合計 <i>p</i><sup>2</sup> + 2<i>pq</i> + <i>q</i><sup>2</sup> = (<i>p</i> + <i>q</i>)<sup>2</sup> = 1）</p>
-          <ul>
-            <li><strong>成立する5条件</strong>：①集団が十分大きい、②<span class="kw">自由交配</span>（任意交配）が行われる、③突然変異が起きない、④自然選択が働かない、⑤他集団との移出入がない。</li>
-          </ul>
-          <div class="why-box">
-            <strong>💡 なぜ自由交配だと遺伝子頻度が変わらないのか？</strong><br>
-            親の遺伝子プール（Aの割合 <i>p</i>、aの割合 <i>q</i>）からランダムに2個取り出す確率が <i>p</i><sup>2</sup>, 2<i>pq</i>, <i>q</i><sup>2</sup>。この次世代でもう一度Aの割合を計算すると <i>p</i><sup>2</sup> + (1/2)(2<i>pq</i>) = <i>p</i>(<i>p</i> + <i>q</i>) = <i>p</i> となり、元に戻るから！
-          </div>
-          <div class="calc-box">
-            <strong>🧮 計算の鉄則（必ず「aa＝q²」から攻める！）</strong><br>
-            例題：「ある集団で劣性形質（潜性形質）<code>aa</code> の個体が <strong>16%</strong> いた。遺伝子 <code>A</code> の頻度と、ヘテロ接合体 <code>Aa</code> の割合は？」<br>
-            ① <code>aa</code> ＝ <i>q</i><sup>2</sup> = 0.16 → よって <strong><i>q</i> = √0.16 = 0.4</strong><br>
-            ② <i>p</i> + <i>q</i> = 1 より、<code>A</code> の頻度 <strong><i>p</i> = 1 − 0.4 = 0.6</strong><br>
-            ③ <code>Aa</code> の割合 ＝ 2<i>pq</i> = 2 × 0.6 × 0.4 = <strong>0.48 (48%)</strong><br>
-            ※「優性形質（顕性形質）が84%」と言われたら、100% − 84% ＝ <strong>16%が <code>aa</code></strong> として同じ手順で解く！
-          </div>
-        </div>
-
-        <div class="topic-block">
-          <h3>2. 自然選択・遺伝的浮動・中立説・分子時計</h3>
-          <ul>
-            <li><strong>自然選択</strong>：生存や繁殖に有利な形質が残る（例：工業暗化におけるオオシモフリエダシャク、鎌状赤血球とマラリア耐性のヘテロ有利、性選択・擬態）。</li>
-            <li><strong>遺伝的浮動</strong>：生存に有利でも不利でもない対立遺伝子の頻度が、<strong>偶然</strong>によって変化すること。<strong>集団サイズが小さいほど</strong>影響が大きい！
-              <ul>
-                <li><span class="kw">びん首効果（ボトルネック効果）</span>：災害などで個体数が激減し、生き残った個体の遺伝子構成に偏りが出ること。</li>
-                <li><span class="kw">創始者効果</span>：集団の一部が新しい場所へ移住して新集団を作る際、元の集団と遺伝子頻度が偏ること。</li>
-              </ul>
-            </li>
-            <li><strong>木村資生の中立説</strong>：分子レベル（DNAやアミノ酸）の進化の多くは、有利でも不利でもない<span class="kw">中立な突然変異</span>が<span class="kw">遺伝的浮動</span>によって集団に広まった結果である。</li>
-            <li><strong>分子時計</strong>：同じタンパク質（ヘモグロビンα鎖・シトクロムcなど）のアミノ酸置換速度は、生物種によらずほぼ一定。</li>
-          </ul>
-          <div class="calc-box">
-            <strong>🧮 分子時計の計算の罠（「2で割る」のを忘れない！）</strong><br>
-            例題：「1系統あたり <strong>1億年で10個</strong> のアミノ酸が変化するタンパク質がある。種Xと種Yのアミノ酸配列を比べたら <strong>30個</strong> 違っていた。何億年前に分岐したか？」<br>
-            → 分岐したあと、XとYの<strong>両方</strong>がそれぞれ同時に変化するため、2種の違いは「1系統の<strong>2倍</strong>」のペースで増える！<br>
-            → 1億年あたり 10 × 2 = 20 個の違いが増えるので、30 ÷ 20 = <strong>1.5億年前</strong>！
-          </div>
-        </div>
-
-        <div class="topic-block">
-          <h3>3. 種分化と生殖的隔離 ／ 動植物の系統・人類の進化</h3>
-          <ul>
-            <li><strong>種分化の手順</strong>：①地理的隔離（海や山で分断）→ ②それぞれの環境で独立に進化（自然選択・遺伝的浮動）→ ③再び出会っても交雑できなくなる（<span class="kw">生殖的隔離</span>の完成）。</li>
-            <li><strong>植物の進化順</strong>：コケ植物（維管束なし・胞子）→ シダ植物（維管束あり・胞子）→ 裸子植物（種子あり・胚珠むき出し）→ 被子植物（子房・重複受精）。</li>
-            <li><strong>動物の進化順（新口動物・旧口動物など）</strong>：刺胞動物（二胚葉）→ 扁形/軟体/環形/節足（旧口動物：原口が口になる）→ 棘皮/脊索動物（新口動物：原口が肛門になる）。</li>
-            <li><strong>人類の進化</strong>：<span class="kw">猿人</span>（アウストラロピテクス：約400万年前、直立二足歩行の開始）→ <span class="kw">原人</span>（ホモ・エレクトス：火や石器の使用）→ <span class="kw">旧人</span>（ネアンデルタール人：死者の埋葬）→ <span class="kw">新人</span>（ホモ・サピエンス / クロマニョン人：約20万年前アフリカで誕生、壁画）。</li>
-            <li><strong>アフリカ単一起源説（ミトコンドリア・イブ）</strong>：母系遺伝するミトコンドリアDNAの分析から、現生人類はすべて約20万年前のアフリカにいた共通の女性祖先に行き着くことが分かった。</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="card" data-scope="bio" data-section="c7a">
-        <div class="sec-header">
-          <div>
-            <h2 class="sec-title">7章①：個体群の成長・生存曲線・生物群集の構造</h2>
-            <div class="sec-meta">数研出版『生物』第7章（生物群集と生態系）前半</div>
-          </div>
-          <label class="check-label"><input type="checkbox" class="bio-check" data-id="c7a"> 復習完了</label>
-        </div>
-
-        <div class="topic-block">
-          <h3>1. 個体群の成長曲線・密度効果・相変異</h3>
-          <ul>
-            <li><strong>J字型成長（指数関数的成長）</strong>：資源・空間が無限にある理想条件では際限なく増える。</li>
-            <li><strong>S字型成長（<span class="kw">ロジスティック曲線</span>）</strong>：現実の環境では食物不足・老廃物・場所不足（<strong>環境抵抗</strong>）が働くため、ある一定数で成長が止まる。この最大収容人数を<span class="kw">環境収容力（<i>K</i>）</span>という。</li>
-            <li><strong>密度効果</strong>：個体群密度が高くなると成長が抑えられたり死亡率が上がったりする現象（例：植物の自己間引き、ショウジョウバエの産卵数減少）。</li>
-            <li><strong>相変異</strong>：トノサマバッタなどに見られる現象。低密度ではおとなしい緑色の<span class="kw">孤独相</span>だが、高密度になると移動性が高く黒っぽい<span class="kw">群生相</span>に変化する（大発生・蝗害の原因）。</li>
-          </ul>
-          <div class="calc-box">
-            <strong>🧮 標識再捕法（リンカーン指数）の計算</strong><br>
-            例題：「池の魚を <strong>40匹</strong> 捕まえて印をつけて放した。後日 <strong>50匹</strong> 捕まえたら、そのうち <strong>10匹</strong> に印がついていた。池全体の魚は何匹と推定できるか？」<br>
-            → 全体の割合 ＝ 2回目の割合 と置く！<br>
-            → (印をつけた数 40) ÷ (全体の数 <i>N</i>) = (印つきの再捕数 10) ÷ (2回目の総捕獲数 50)<br>
-            → <i>N</i> = 40 × 50 ÷ 10 = <strong>200匹</strong>
-          </div>
-        </div>
-
-        <div class="topic-block">
-          <h3>2. 生存曲線（I型・II型・III型）</h3>
-          <p style="margin:4px 0; font-size:0.88rem; color:var(--muted);">※ 縦軸が<strong>対数目盛（1000, 100, 10, 1）</strong>で描かれるのがポイント！</p>
-          <table class="mini-table">
-            <tr><th>型</th><th>特徴</th><th>代表例</th></tr>
-            <tr><td><strong>I型（晩死型）</strong></td><td>親の保護が手厚く、初期死亡率が低い。寿命が近づくと一気に死ぬ。</td><td>ヒト、ゾウ、大型哺乳類</td></tr>
-            <tr><td><strong>II型（一定型）</strong></td><td>年齢に関係なく、どの時期もほぼ一定の割合で死ぬ（直線になる）。</td><td>ヒドラ、多くの鳥類、リス</td></tr>
-            <tr><td><strong>III型（早死型）</strong></td><td>産卵数は非常に多いが、親の保護がなく初期死亡率が極めて高い。</td><td>カキ、魚類（イワシなど）、昆虫</td></tr>
-          </table>
-        </div>
-
-        <div class="topic-block">
-          <h3>3. 生物群集と種間関係</h3>
-          <ul>
-            <li><strong>ニッチ（生態的地位）</strong>：その生物が群集内で占める「場所（空間）」と「役割（餌など）」のセット。</li>
-            <li><strong>競争排他則（ガウゼの法則）</strong>：ニッチが完全に重なる2種（例：ゾウリムシとヒメゾウリムシを同じ試験管で培養）は共存できず、強い1種が勝ち残る。</li>
-            <li><strong>すみ分け・食い分け</strong>：同じ地域で、生活場所（例：イワナとヤマメの上流・下流）や食べる餌・時間帯をずらしてニッチを分け、共存する仕組み。</li>
-            <li><strong>捕食と被食の周期的変動</strong>：被食者（カンジキウサギ）が増える → 少し遅れて捕食者（オオヤマネコ）が増える → 被食者が減る → 少し遅れて捕食者も減る、のサイクルを繰り返す。</li>
-            <li><strong><span class="kw">キーストーン種</span></strong>：個体数や生物量は多くなくても、その種がいなくなると群集の種多様性が劇的に下がってしまう重要な捕食者（例：岩礁海岸の<strong>ヒトデ</strong>。ヒトデを取り除くと、強いイガイが独占して他の生物が追い出され、多様性が激減する）。</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="card" data-scope="bio" data-section="c7b">
-        <div class="sec-header">
-          <div>
-            <h2 class="sec-title">7章②：物質生産・エネルギー流・物質循環・環境問題</h2>
-            <div class="sec-meta">数研出版『生物』第7章（生物群集と生態系）後半</div>
-          </div>
-          <label class="check-label"><input type="checkbox" class="bio-check" data-id="c7b"> 復習完了</label>
-        </div>
-
-        <div class="topic-block">
-          <h3>1. 生態系の物質生産（関係式は図でイメージ！）</h3>
-          <ul>
-            <li><strong>生産者（植物）</strong>が光合成で作った有機物の総量 ＝ <span class="kw">総生産量</span></li>
-            <li>植物自身が生きるために消費した量 ＝ <span class="kw">呼吸量</span></li>
-            <li>残った正味の生産量 ＝ <span class="kw">純生産量</span> ＝ 総生産量 − 呼吸量</li>
-            <li>純生産量 ＝ <span class="kw">成長量</span> ＋ <span class="kw">被食量</span>（動物に食べられた量） ＋ <span class="kw">枯死量</span>（落ち葉など）</li>
-          </ul>
-          <div class="calc-box">
-            <strong>🧮 消費者の式 ＆ 成長量の計算</strong><br>
-            ・<strong>消費者の式</strong>：<span class="kw">摂食量</span> ＝ <strong>同化量</strong> ＋ <span class="kw">不消化排出量</span>（フン）<br>
-            ・<strong>同化量</strong> ＝ 呼吸量 ＋ 成長量 ＋ 被食量 ＋ 死滅量<br>
-            ・<strong>例題</strong>：「森林の総生産量が <code>25</code>、呼吸量が <code>14</code>、被食量が <code>3</code>、枯死量が <code>5</code>（単位：t/ha・年）のとき、純生産量と成長量は？」<br>
-            → 純生産量 ＝ 25 − 14 = <strong>11</strong> ／ 成長量 ＝ 11 − (3 + 5) = <strong>3</strong>
-          </div>
-          <div class="why-box">
-            <strong>💡 エネルギーは循環しない！</strong><br>
-            炭素や窒素などの「物質」は生態系の中をグルグル循環するが、太陽から入った「エネルギー」は各栄養段階の呼吸によって<strong>熱エネルギー</strong>として大気中へ逃げていく（散逸する）ため、一方向の流れになる。
-          </div>
-        </div>
-
-        <div class="topic-block">
-          <h3>2. 物質循環（炭素循環・窒素循環）</h3>
-          <ul>
-            <li><strong>炭素循環</strong>：大気中の CO₂ → 植物が<span class="kw">光合成</span>で有機物へ固定 → 消費者・分解者が<span class="kw">呼吸</span>で CO₂ として大気へ戻す（化石燃料の燃焼でも増える）。</li>
-            <li><strong>窒素循環（細菌の名前が超重要！）</strong>：
-              <table class="mini-table">
-                <tr><th>反応</th><th>変化</th><th>働く生物・条件</th></tr>
-                <tr><td><span class="kw">窒素固定</span></td><td>大気中の N₂ → NH₄⁺</td><td><span class="kw">根粒菌</span>（マメ科植物と共生）、アゾトバクター、一部のシアノバクテリア</td></tr>
-                <tr><td><span class="kw">窒素同化</span></td><td>NO₃⁻・NH₄⁺ → 有機窒素化合物（アミノ酸・タンパク質）</td><td>植物</td></tr>
-                <tr><td><strong>アンモニア化成</strong></td><td>死骸・排出物（有機物） → NH₄⁺</td><td>菌類・細菌（分解者）</td></tr>
-                <tr><td><span class="kw">硝化</span></td><td>NH₄⁺ → NO₂⁻ → NO₃⁻</td><td><strong>亜硝酸菌</strong> → <strong>硝酸菌</strong>（好気条件）</td></tr>
-                <tr><td><span class="kw">脱窒</span></td><td>NO₃⁻ → N₂（大気へ戻る）</td><td><strong>脱窒細菌</strong>（<span class="warn">嫌気条件</span>・酸素不足の水田など）</td></tr>
-              </table>
-            </li>
-          </ul>
-        </div>
-
-        <div class="topic-block">
-          <h3>3. 人間活動と環境問題</h3>
-          <ul>
-            <li><strong><span class="kw">富栄養化</span></strong>：生活排水や肥料により湖沼・海域に窒素やリンが過剰に流れ込み、植物プランクトンが異常増殖（アオコ・赤潮）→ 死骸を分解する細菌が大量の酸素を消費し、水中の魚が酸欠で死滅する。</li>
-            <li><strong><span class="kw">生物濃縮</span></strong>：DDT・PCB・水銀（有機水銀＝水俣病）など、<strong>分解されにくく脂肪に溶けやすい（脂溶性）</strong>有害物質が、食物連鎖の上位（高次消費者）へいくほど体内に高濃度で蓄積すること。</li>
-            <li><strong>その他</strong>：地球温暖化（CO₂・CH₄などの温室効果ガス）、オゾン層破壊（フロンによる紫外線増加）、外来生物による在来種の圧迫（生態系ピラミッドの攪乱）。</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="card" data-scope="bio" data-section="bio-quiz">
-        <div class="sec-header">
-          <div>
-            <h2 class="sec-title">🎯 生物 1章・7章 予想問題＆計算・一問一答 60選</h2>
-            <div class="sec-meta">タップして答え・解説をチェック</div>
-          </div>
-          <label class="check-label"><input type="checkbox" class="bio-check" data-id="bio-quiz"> 演習完了</label>
-        </div>
-
-        <div class="quiz-item"><div class="quiz-q">1. ミラーの実験で使われた原始大気の再現気体4つ（化学式）と、入っていなかった気体1つを答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：CH₄・NH₃・H₂O・H₂ ／ 入っていない気体：O₂（酸素）</strong><br>アミノ酸などの有機物が合成された。</div></div>
-        <div class="quiz-item"><div class="quiz-q">2. 細胞内共生説の証拠を3つ挙げよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：①二重膜構造、②独自の環状DNAを持ち独立して分裂、③リボソームが真正細菌型（原核生物型）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">3. クジラのひれとヒトの腕のように、基本構造が同じ器官を何というか。また昆虫の翅と鳥の翼は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：相同器官 ／ 相似器官（収斂進化の結果）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">4. 3ドメイン説において、古細菌（アーキア）は真正細菌と真核生物のどちらに近縁か。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：真核生物</strong>（原核生物だが、rRNAやDNA複製機構などは真核生物に近い）</div></div>
-        <div class="quiz-item"><div class="quiz-q">5. ホイタッカーの5界説で、コンブ・ワカメは何界か。またキノコは何界か。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：コンブ・ワカメ＝原生生物界 ／ キノコ＝菌界</strong>（どちらも植物界ではないので注意！）</div></div>
-        <div class="quiz-item"><div class="quiz-q">6. 同じ「目」に属する2種の生物は、同じ「綱」と「科」のどちらに必ず属するか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：綱</strong>（ドメイン＞界＞門＞綱＞目＞科＞属＞種 なので、「目」より上の「綱」は必ず同じ）</div></div>
-        <div class="quiz-item"><div class="quiz-q">7. 【計算】ある集団で劣性形質 aa の個体が 9% いた。対立遺伝子 A の頻度 p と、Aa の割合を求めよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：p ＝ 0.7 ／ Aa ＝ 0.42（42%）</strong><br>q² = 0.09 → q = 0.3 → p = 1 - 0.3 = 0.7 → 2pq = 2 × 0.7 × 0.3 = 0.42。</div></div>
-        <div class="quiz-item"><div class="quiz-q">8. 【計算】ある集団で優性形質（AAまたはAa）が 64% いた。対立遺伝子 a の頻度 q を求めよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：q ＝ 0.6</strong><br>aa の割合 = 100% - 64% = 36%（0.36）。よって q = √0.36 = 0.6。</div></div>
-        <div class="quiz-item"><div class="quiz-q">9. 集団サイズが小さいときに、偶然によって対立遺伝子の頻度が変化する現象を何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：遺伝的浮動</strong>（激減によるものはびん首効果／ボトルネック効果）</div></div>
-        <div class="quiz-item"><div class="quiz-q">10. 【計算】1系統あたり1億年で6個のアミノ酸が変わるタンパク質で、2種間に24個の違いがある。何億年前に分岐したか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：2億年前</strong><br>2種は同時に変化するため、1億年あたり 6 × 2 = 12個の違いが生じる。24 ÷ 12 = 2億年前。</div></div>
-        <div class="quiz-item"><div class="quiz-q">11. 現生人類の共通祖先（約20万年前のアフリカ）を導き出した、母系のみから遺伝するDNAは何か。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ミトコンドリアDNA</strong>（アフリカ単一起源説・ミトコンドリア・イブ）</div></div>
-        <div class="quiz-item"><div class="quiz-q">12. ロジスティック曲線において、環境抵抗によって個体数がそれ以上増えなくなる上限値を何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：環境収容力（K）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">13. 【計算】池の魚を30匹捕まえて標識をつけて放し、後日60匹捕獲したら15匹に標識があった。総個体数は約何匹か。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：120匹</strong><br>30 / N = 15 / 60 → N = 30 × 60 ÷ 15 = 120匹。</div></div>
-        <div class="quiz-item"><div class="quiz-q">14. 生存曲線で、初期死亡率が高く成体になる前にほとんどが死ぬ型はI〜III型のどれか。代表例も1つ答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：III型（早死型）</strong> ／ 代表例：カキ、イワシなどの魚類、昆虫</div></div>
-        <div class="quiz-item"><div class="quiz-q">15. ニッチが完全に重なる2種は同じ環境で共存できないという法則を何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：競争排他則（ガウゼの法則）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">16. 岩礁海岸のヒトデのように、取り除くと群集の種多様性が急激に低下する重要な捕食者を何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：キーストーン種</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">17. 【計算】総生産量 30、呼吸量 18、被食量 2、枯死量 6 のとき、純生産量と成長量はそれぞれいくらか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：純生産量 ＝ 12 ／ 成長量 ＝ 4</strong><br>純生産量 = 30 - 18 = 12。成長量 = 12 - (2 + 6) = 4。</div></div>
-        <div class="quiz-item"><div class="quiz-q">18. 窒素循環で、大気中の N₂ を NH₄⁺ に変える細菌（マメ科植物に共生）と、NO₃⁻ を N₂ に戻す細菌をそれぞれ答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：根粒菌（窒素固定）／ 脱窒細菌（脱窒・嫌気条件で働く）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">19. 窒素循環の「硝化」において、NH₄⁺ → NO₂⁻ → NO₃⁻ を進める2種類の細菌を順に答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：亜硝酸菌 → 硝酸菌</strong>（どちらも好気条件で働く）</div></div>
-        <div class="quiz-item"><div class="quiz-q">20. 生物濃縮を起こしやすい有害物質（DDTや有機水銀など）に共通する化学的性質を2つ答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：①生体内で分解・排出されにくい（難分解性）、②脂肪に溶けやすい（脂溶性）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">21. RNAワールド仮説において、RNAが1人でこなせる2つの役割と、触媒機能を持つRNAの名称を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：遺伝情報の保存と化学反応の触媒 ／ 名称：リボザイム</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">22. シアノバクテリアが放出した酸素によって海中にできた鉄の沈殿層と、その後大気中で形成され生物の上陸を可能にした層を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：縞状鉄鉱床 ／ オゾン層</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">23. カンブリア爆発が起きた地質時代と、その直前の先カンブリア時代にいた硬い殻を持たない多細胞動物群を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：古生代 ／ エディアカラ生物群</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">24. ヒトの尾骨やクジラの腰骨のように、進化の過程で退化して機能しなくなった器官を何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：痕跡器官</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">25. ハーディ=ワインベルグの法則が成立するための5つの条件を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：①集団が十分大きい、②自由交配（任意交配）、③突然変異なし、④自然選択なし、⑤移出入なし</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">26. 災害などで個体数が激減して遺伝子頻度に偏りが出る現象と、一部が移住して新集団を作る際の偏りをそれぞれ何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：びん首効果（ボトルネック効果） ／ 創始者効果</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">27. 木村資生が提唱した、「分子レベルの進化の多くは有利でも不利でもない突然変異が遺伝的浮動で広まったもの」とする説は何か。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：中立説</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">28. 人類の進化を古い順に4段階で答えよ。また直立二足歩行を始めたのはどの段階か。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：猿人 → 原人 → 旧人 → 新人 ／ 直立二足歩行：猿人（アウストラロピテクス）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">29. トノサマバッタが高密度で育つと黒っぽく移動性の高い姿に変わる現象と、そのときの相の名称を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：相変異 ／ 群生相</strong>（低密度のときは孤独相）</div></div>
-        <div class="quiz-item"><div class="quiz-q">30. 生存曲線のI型（晩死型）とII型（一定型）の代表例を1つずつ挙げよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：I型＝ヒト・ゾウなどの大型哺乳類 ／ II型＝ヒドラ・多くの鳥類・リス</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">31. イワナとヤマメが川の上流・下流に分かれて共存するように、生活場所をずらして共存することを何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：すみ分け</strong>（食べる餌をずらすことは「食い分け」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">32. 消費者の「摂食量」は何と何の和に等しいか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：同化量 ＋ 不消化排出量（フン）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">33. 炭素・窒素などの「物質」と太陽からの「エネルギー」のうち、生態系内を循環せず一方向に流れて失われるのはどちらか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：エネルギー</strong>（各栄養段階の呼吸によって熱エネルギーとして大気中へ散逸する）</div></div>
-        <div class="quiz-item"><div class="quiz-q">34. 生活排水などの流入で窒素やリンが増え、植物プランクトンが異常増殖して酸欠を起こす現象を何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：富栄養化</strong>（アオコや赤潮の原因）</div></div>
-        <div class="quiz-item"><div class="quiz-q">35. 【計算】ある森林で総生産量 40、純生産量 16、被食量 4、成長量 5 のとき、呼吸量と枯死量はそれぞれいくらか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：呼吸量 ＝ 24 ／ 枯死量 ＝ 7</strong><br>呼吸量 = 40 - 16 = 24。純生産量(16) = 成長量(5) + 被食量(4) + 枯死量 → 枯死量 = 16 - 9 = 7。</div></div>
-        <div class="quiz-item"><div class="quiz-q">36. 原始地球の海で最初に誕生した生物の「栄養形式」と「呼吸形式」を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：従属栄養 ／ 嫌気呼吸（嫌気性）</strong><br>周囲の有機物を食べ、酸素を使わずにエネルギーを得ていた。</div></div>
-        <div class="quiz-item"><div class="quiz-q">37. 細胞内共生説で、ミトコンドリアと葉緑体はどちらが先に取り込まれたと考えられるか。またその理由は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ミトコンドリア（好気性細菌）が先</strong><br>理由：ほとんどすべての真核生物がミトコンドリアを持つが、葉緑体を持つのは植物や藻類など一部だけだから。</div></div>
-        <div class="quiz-item"><div class="quiz-q">38. 古生代カンブリア紀に、硬い殻や眼を持つ多様な動物が一気に出現した現象と、その代表的な化石群を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：カンブリア爆発 ／ バージェス動物群</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">39. 古生代の示準化石を2つ、中生代の示準化石を2つ挙げよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：古生代＝三葉虫・フズリナ ／ 中生代＝アンモナイト・恐竜</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">40. 植物の進化（コケ→シダ→裸子→被子）で、初めて維管束を獲得したのはどのグループか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：シダ植物</strong>（コケ植物には維管束がない）</div></div>
-        <div class="quiz-item"><div class="quiz-q">41. 被子植物だけに見られる受精様式と、胚珠を包んでいる器官の名称を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：重複受精 ／ 子房</strong>（受精後に果実になる）</div></div>
-        <div class="quiz-item"><div class="quiz-q">42. 動物の発生において、原口が「口」になるグループと「肛門」になるグループをそれぞれ何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：旧口動物（節足・軟体・環形など） ／ 新口動物（棘皮・脊索動物）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">43. 鎌状赤血球症の遺伝子について、アフリカの一部でヘテロ接合体（Aa）の頻度が高い理由を説明せよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：マラリアに対する抵抗性を持ち、自然選択で生存に有利だから（ヘテロ有利）。</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">44. 地理的隔離のあとにそれぞれの環境で進化し、再び出会っても交雑して子孫を残せなくなることを何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：生殖的隔離</strong>（これによって種分化が完了する）</div></div>
-        <div class="quiz-item"><div class="quiz-q">45. 新人（ホモ・サピエンス）が出現した年代と場所、および旧人（ネアンデルタール人）に見られる特徴を1つ答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：約20万年前・アフリカ ／ 旧人の特徴：死者の埋葬（または精巧な石器）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">46. 個体群密度が高くなることで、成長が抑えられたり死亡率が上がったりする現象を何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：密度効果</strong>（例：植物の自己間引きなど）</div></div>
-        <div class="quiz-item"><div class="quiz-q">47. 縦軸を対数目盛で描く生存曲線で、II型（ヒドラや鳥類）のグラフが右下がりの直線になる理由を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：年齢に関係なく、どの時期もほぼ一定の割合（死亡率）で死ぬため。</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">48. 【計算】池のメダカを50匹捕まえて印をつけ放し、後日80匹捕獲したら20匹に印があった。推定総個体数は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：200匹</strong><br>50 / N = 20 / 80 → N = 50 × 80 ÷ 20 = 200匹。</div></div>
-        <div class="quiz-item"><div class="quiz-q">49. 捕食者と被食者の個体数が周期的に増減するとき、先に増加のピークが来るのはどちらか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：被食者</strong>（被食者が増えたあと、少し遅れて捕食者が増える）</div></div>
-        <div class="quiz-item"><div class="quiz-q">50. 同じ地域で、食べる餌の種類や活動時間帯をずらして競争を避け共存することを何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：食い分け</strong>（生活場所をずらすことは「すみ分け」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">51. 植物（生産者）の「純生産量」を表す2通りの式を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：①総生産量 − 呼吸量 ／ ②成長量 ＋ 被食量 ＋ 枯死量</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">52. 【計算】ある草原の総生産量 20、呼吸量 11、被食量 3、成長量 2 のとき、枯死量はいくらか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：4</strong><br>純生産量 = 20 - 11 = 9。枯死量 = 9 - (3 + 2) = 4。</div></div>
-        <div class="quiz-item"><div class="quiz-q">53. 【計算】一次消費者の摂食量 100、不消化排出量 40、呼吸量 45 のとき、同化量と成長量（＋被食・死滅量）は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：同化量 ＝ 60 ／ 成長量（＋被食・死滅量）＝ 15</strong><br>同化量 = 100 - 40 = 60。成長量等 = 60 - 45 = 15。</div></div>
-        <div class="quiz-item"><div class="quiz-q">54. 【計算】一次生産者のエネルギー量を 1000 とし、栄養段階が1つ上がるごとのエネルギー効率を 10% とすると、二次消費者が受け取るエネルギー量はいくらか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：10</strong><br>一次消費者 = 1000 × 0.1 = 100、二次消費者 = 100 × 0.1 = 10。</div></div>
-        <div class="quiz-item"><div class="quiz-q">55. 炭素循環において、大気中の CO₂ を有機物に取り込む反応と、CO₂ を大気へ戻す主な反応を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：取り込む＝光合成 ／ 戻す＝呼吸（および燃焼）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">56. 窒素循環で、植物が根から吸収した NO₃⁻ や NH₄⁺ からアミノ酸・タンパク質を合成する過程を何というか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：窒素同化</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">57. 死骸や排出物中の有機窒素化合物を NH₄⁺ に分解する反応と、それを担う生物群を答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：アンモニア化成 ／ 菌類・細菌（分解者）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">58. 窒素固定を行う生物を、根粒菌以外に1つ挙げよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：アゾトバクター（または クロストリジウム、一部のシアノバクテリア）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">59. 富栄養化によってアオコや赤潮が大量発生したあと、水中の魚が死滅する直接の原因は何か。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：死骸を分解する細菌が大量の酸素を消費し、水中が酸欠になるため。</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">60. 【計算】1系統あたり1億年で8個のアミノ酸が変わるタンパク質で、種Aと種Bの間に32個の違いがある。何億年前に分岐したか。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：2億年前</strong><br>1億年あたり 8 × 2 = 16個の違いが増えるため、32 ÷ 16 = 2億年前。</div></div>
-      </section>
-    </main>
-  </section>
-
-  <!-- ================= 英語画面 ================= -->
-  <section id="eng-screen" class="screen eng-theme">
-    <div class="sub-header">
-      <div class="header-inner">
-        <div class="title-row">
-          <div class="title-left">
-            <button class="home-btn" onclick="goHome()">🏠 タイトルへ</button>
-            <h2>📘 英アド 2学期末テスト対策（Concerto No.1 Sec.9〜13）</h2>
-          </div>
-          <span class="badge" id="eng-progress-badge">確認済み 0 / 6</span>
-        </div>
-        <div class="controls">
-          <button class="tab-btn active" data-scope="eng" data-target="all">すべて</button>
-          <button class="tab-btn" data-scope="eng" data-target="sec9">Sec 9</button>
-          <button class="tab-btn" data-scope="eng" data-target="sec10">Sec 10</button>
-          <button class="tab-btn" data-scope="eng" data-target="sec11">Sec 11</button>
-          <button class="tab-btn" data-scope="eng" data-target="sec12">Sec 12</button>
-          <button class="tab-btn" data-scope="eng" data-target="sec13">Sec 13</button>
-          <button class="tab-btn" data-scope="eng" data-target="eng-quiz">🎯 予想問題50選</button>
-          <button class="action-btn secondary" id="eng-toggle-ja">日本語訳を隠す</button>
-          <button class="action-btn secondary" id="eng-toggle-all">答えをすべて開く</button>
-        </div>
-      </div>
-    </div>
-
-    <main>
-      <!-- Section 9 -->
-      <section class="card" data-scope="eng" data-section="sec9">
-        <div class="sec-header">
-          <div>
-            <h2 class="sec-title">Section 9：ネコと鳥の捕食・脾臓の研究</h2>
-            <div class="sec-meta">p.28-29 ／ 名古屋女子大学（308 words）</div>
-          </div>
-          <label class="check-label"><input type="checkbox" class="eng-check" data-id="sec9"> 復習完了</label>
-        </div>
-        <div class="summary-box"><strong>要点：</strong>捕食動物（ネコ）が「幼い・老いた・病気の鳥」を狙うという通説を、フランスの科学者が<strong>鳥の脾臓（spleen）の大きさ</strong>を比較して検証。幼鳥や病気の鳥は実際に狙われやすいが、成鳥は自分の身を守れることが分かった。</div>
-        <h3>📖 段落ごとの対訳（英語＋日本語）</h3>
+        <h3>📖 本文 1文ずつ対訳</h3>
         <div class="para-list">
           <div class="para-item">
             <div class="para-num">[1]</div>
-            <div class="sent-pair"><div class="en-line">People have long believed that animals hunting for prey always catch the ones that are young, old or sick because it would be difficult for those creatures to escape the predator.</div><div class="ja-line">獲物を狩る動物は、幼いもの、老いたもの、あるいは病気のものをいつも捕まえるのだと長い間信じられてきた。なぜなら、そうした生き物にとって捕食動物から逃げるのは難しいだろうからである。</div></div>
-            <div class="sent-pair"><div class="en-line">Till now there was no actual proof of this fact, but the latest research by French scientists has shown that <span class="ul">(1) it is true</span>.</div><div class="ja-line">これまでこの事実の実際の証拠はなかったが、フランスの科学者たちによる最新の研究で、<span class="ul">(1) それが真実である</span>ことが示された。</div></div>
-            <div class="sent-pair"><div class="en-line">A report on their research came out in <i>The Economist</i> magazine recently.</div><div class="ja-line">彼らの研究に関する報告が最近『エコノミスト』誌に掲載された。</div></div>
-            <div class="sent-pair"><div class="en-line"><span class="ul">(2) How did they prove it?</span></div><div class="ja-line"><span class="ul">(2) 彼らはどうやってそれを証明したのだろうか？</span></div></div>
+            <div class="sent-pair"><div class="en-line">People say that education is the only means to get out of poverty.</div><div class="ja-line">教育は貧困から抜け出す唯一の手段だと言われている。</div></div>
+            <div class="sent-pair"><div class="en-line">To help poor children go to school, many countries in Africa began to offer primary education free of charge.</div><div class="ja-line">貧しい子どもたちが学校に行けるようにするため、アフリカの多くの国々が無償で初等教育を提供し始めた。</div></div>
           </div>
           <div class="para-item">
             <div class="para-num">[2]</div>
-            <div class="sent-pair"><div class="en-line">The scientists studied the hunting habits of cats, and they also studied the health of birds that were killed by cats.</div><div class="ja-line">科学者たちはネコの狩りの習慣を研究し、またネコに殺された鳥たちの健康状態も研究した。</div></div>
-            <div class="sent-pair"><div class="en-line">They compared the birds killed by cats with those killed in accidents.</div><div class="ja-line">彼らはネコに殺された鳥と、事故で死んだ鳥を比較した。</div></div>
-            <div class="sent-pair"><div class="en-line">They made a study of one part of the birds' bodies which was an indication of the quality of its health.</div><div class="ja-line">彼らは鳥の体のある一部分、つまり健康状態の質の指標となる部分を研究した。</div></div>
-            <div class="sent-pair"><div class="en-line">That part was the spleen.</div><div class="ja-line">その部分とは脾臓（ひぞう）であった。</div></div>
+            <div class="sent-pair"><div class="en-line">In Kenya, for example, this raised the school attendance rate from 63 percent in 1999 to 75 percent in the mid-2000s.</div><div class="ja-line">例えばケニアでは、このことによって就学率が1999年の63％から2000年代半ばには75％へと上昇した。</div></div>
+            <div class="sent-pair"><div class="en-line">However, in some rural areas, the rate is still only around 20 percent.</div><div class="ja-line">しかし、農村部の一部では、その割合は依然として約20％にすぎない。</div></div>
+            <div class="sent-pair"><div class="en-line">Many children there cannot read and write.</div><div class="ja-line">そこの多くの子どもたちは読み書きができない。</div></div>
           </div>
           <div class="para-item">
             <div class="para-num">[3]</div>
-            <div class="sent-pair"><div class="en-line"><span class="ul">(3) The scientists chose the spleen for a particular reason.</span></div><div class="ja-line"><span class="ul">(3) 科学者たちは特別な理由があって脾臓を選んだ。</span></div></div>
-            <div class="sent-pair"><div class="en-line">Birds that are healthy have larger spleens than those which keep getting sick.</div><div class="ja-line">健康な鳥は、病気ばかりしている鳥よりも大きな脾臓を持っている。</div></div>
-            <div class="sent-pair"><div class="en-line">The spleen greatly helps in strengthening the birds' immune system.</div><div class="ja-line">脾臓は鳥の免疫機構を強くするのに大いに役立つ。</div></div>
-            <div class="sent-pair"><div class="en-line">So from the size of the spleen, the French scientists could find out if the birds killed by cats were healthy or sick.</div><div class="ja-line">そのため、脾臓の大きさから、フランスの科学者たちはネコに殺された鳥が健康だったのか病気だったのかを知ることができたのである。</div></div>
+            <div class="sent-pair"><div class="en-line">There are several reasons why children in rural Africa do not attend school even though it is free.</div><div class="ja-line">無償であるにもかかわらず、アフリカの農村部の子どもたちが学校に通わないのにはいくつか理由がある。</div></div>
+            <div class="sent-pair"><div class="en-line">One is that many children have to stay home to help their families.</div><div class="ja-line">1つは、多くの子どもたちが家族を助けるために家にいなければならないことだ。</div></div>
+            <div class="sent-pair"><div class="en-line">Their parents do not send them to school.</div><div class="ja-line">親が子どもたちを学校にやらないのである。</div></div>
+            <div class="sent-pair"><div class="en-line">Another is that getting to school is difficult.</div><div class="ja-line">もう1つは、学校に通う（たどり着く）ことが難しいことだ。</div></div>
+            <div class="sent-pair"><div class="en-line">With few schools and poor public transportation, children may have a long walk to school.</div><div class="ja-line">学校が少なく公共交通機関も乏しいため、子どもたちは学校まで長い距離を歩かなければならないことがある。</div></div>
+            <div class="sent-pair"><div class="en-line">Some must walk for more than two hours.</div><div class="ja-line">2時間以上歩かなければならない子もいる。</div></div>
           </div>
           <div class="para-item">
             <div class="para-num">[4]</div>
-            <div class="sent-pair"><div class="en-line">They examined more than 500 birds from 18 different species and <span class="ul">(4) made very interesting discoveries</span>.</div><div class="ja-line">彼らは18の異なる種から500羽以上の鳥を調査し、<span class="ul">(4) とても興味深い発見をした</span>。</div></div>
-            <div class="sent-pair"><div class="en-line">The spleens of birds killed by cats were much smaller than those killed in accidents.</div><div class="ja-line">ネコに殺された鳥の脾臓は、事故で死んだ鳥のものよりずっと小さかった。</div></div>
-            <div class="sent-pair"><div class="en-line">That means they were not very healthy.</div><div class="ja-line">それは、その鳥たちがそれほど健康ではなかったことを意味している。</div></div>
-            <div class="sent-pair"><div class="en-line">This was true of 16 out of the 18 species they studied.</div><div class="ja-line">このことは、彼らが調査した18種のうち16種に当てはまった。</div></div>
-            <div class="sent-pair"><div class="en-line">The spleens of birds killed in accidents were three times larger than the spleens of birds killed by cats.</div><div class="ja-line">事故で死んだ鳥の脾臓は、ネコに殺された鳥の脾臓の3倍の大きさがあった。</div></div>
+            <div class="sent-pair"><div class="en-line">Many of these children do not have tough shoes that fit properly.</div><div class="ja-line">こうした子どもたちの多くは、足にぴったり合う丈夫な靴を持っていない。</div></div>
+            <div class="sent-pair"><div class="en-line">The unpaved roads and rough trails soon damage shoes.</div><div class="ja-line">舗装されていない道路や荒れた小道はすぐに靴を傷めてしまう。</div></div>
+            <div class="sent-pair"><div class="en-line">Also, children quickly grow out of their shoes, and their families are too poor to keep buying bigger ones.</div><div class="ja-line">また、子どもたちはすぐに成長して靴が小さくなって履けなくなるが、家族は貧しすぎてより大きい靴を買い続けることができない。</div></div>
+            <div class="sent-pair"><div class="en-line">Although international aid agencies are donating shoes, these efforts are not enough.</div><div class="ja-line">国際的な援助機関が靴を寄付しているものの、そうした取り組みは十分ではない。</div></div>
           </div>
           <div class="para-item">
             <div class="para-num">[5]</div>
-            <div class="sent-pair"><div class="en-line">Also, most of the birds killed by the cats were young.</div><div class="ja-line">また、ネコに殺された鳥のほとんどは幼鳥だった。</div></div>
-            <div class="sent-pair"><div class="en-line">Of those that died in accidents, half were young and half were adult.</div><div class="ja-line">事故で死んだ鳥のうち、半分は幼鳥で半分は成鳥だった。</div></div>
-            <div class="sent-pair"><div class="en-line">So while it is true that young and sick birds are in a greater danger of becoming a cat's lunch or dinner, older birds are able to take care of themselves.</div><div class="ja-line">したがって、幼鳥や病気の鳥がネコの昼食や夕食になる危険がより大きいというのは事実である一方、年長（大人）の鳥は自分の身を守ることができるのである。</div></div>
+            <div class="sent-pair"><div class="en-line">On a visit to Kenya, Kenton Lee, an American pastor, saw children wearing ill-fitting shoes with holes in the bottoms.</div><div class="ja-line">ケニアを訪問した際、アメリカ人牧師のケントン・リーは、底に穴の開いた足に合わない靴を履いている子どもたちを見た。</div></div>
+            <div class="sent-pair"><div class="en-line">In these shoes, they could not walk far and might pick up parasites from the ground.</div><div class="ja-line">このような靴では遠くまで歩けないし、地面から寄生虫に感染するかもしれない。</div></div>
+            <div class="sent-pair"><div class="en-line">Lee was shocked.</div><div class="ja-line">リーは衝撃を受けた。</div></div>
+            <div class="sent-pair"><div class="en-line">A lack of good shoes could rob children of the chance to learn at school and have a healthy life.</div><div class="ja-line">良い靴の不足は、子どもたちから学校で学び、健康な生活を送る機会を奪いかねない。</div></div>
+            <div class="sent-pair"><div class="en-line">This gave him the idea of tough shoes that could be adjusted to fit the owner's growing feet.</div><div class="ja-line">このことから彼は、持ち主の成長する足に合うように調節できる丈夫な靴というアイデアを思いついた。</div></div>
+          </div>
+          <div class="para-item">
+            <div class="para-num">[6]</div>
+            <div class="sent-pair"><div class="en-line">Lee found a maker for his shoes.</div><div class="ja-line">リーは自分の靴の製造業者を見つけた。</div></div>
+            <div class="sent-pair"><div class="en-line">The shoes, a kind of sandal, were made of strong leather and rubber.</div><div class="ja-line">その靴はサンダルの一種で、丈夫な革とゴムで作られていた。</div></div>
+            <div class="sent-pair"><div class="en-line">The top was a strap with five holes.</div><div class="ja-line">上部は5つの穴が開いたストラップになっていた。</div></div>
+            <div class="sent-pair"><div class="en-line">The sides and the heel were also adjustable.</div><div class="ja-line">両側面とかかとも調節可能だった。</div></div>
+            <div class="sent-pair"><div class="en-line">The same shoes could be worn for at least five years.</div><div class="ja-line">同じ靴を少なくとも5年間履くことができた。</div></div>
+            <div class="sent-pair"><div class="en-line">Lee decided to provide his shoes to children for free.</div><div class="ja-line">リーは自分の靴を子どもたちに無料で提供することに決めた。</div></div>
+          </div>
+          <div class="para-item">
+            <div class="para-num">[7]</div>
+            <div class="sent-pair"><div class="en-line">With a simple idea, Lee eased African children's difficulty in getting to school.</div><div class="ja-line">シンプルなアイデアで、リーはアフリカの子どもたちが通学する際の困難を和らげた。</div></div>
+            <div class="sent-pair"><div class="en-line">"I knew nothing about shoes. I was just a normal guy with an idea," he said.</div><div class="ja-line">「私は靴について何も知らなかった。アイデアを持ったただの普通の男だった」と彼は言った。</div></div>
+            <div class="sent-pair"><div class="en-line">With many simple ideas like Lee's, complex problems can be solved.</div><div class="ja-line">リーのような多くのシンプルなアイデアによって、複雑な問題を解決することができる。</div></div>
+            <div class="sent-pair"><div class="en-line">Thanks to Lee's shoes, more children can now go to school.</div><div class="ja-line">リーの靴のおかげで、今ではより多くの子どもたちが学校に通えるようになっている。</div></div>
+            <div class="sent-pair"><div class="en-line">These children will surely produce further ideas to improve conditions in Africa.</div><div class="ja-line">この子どもたちはきっと、アフリカの状況を改善するためのさらなるアイデアを生み出すだろう。</div></div>
           </div>
         </div>
-        <h3>📝 テキスト設問（p.29）＆ 答え</h3>
+
+        <h3>✅ 教科書＆ワークブック（p.43・45）答え</h3>
         <div class="qa-box">
-          <ol style="margin:0 0 10px; padding-left:20px; font-size:0.9rem;">
-            <li>下線部 (1) の it は何をさすか、本文から15語以内で抜き出しなさい。</li>
-            <li>下線部 (2) の答えとして、本文で述べられて<strong>いない</strong>ものを1つ選びなさい。<br>
-              ① Scientists studied the hunting habits of cats.<br>
-              ② Scientists studied the spleens of birds that were hunted by cats.<br>
-              ③ Scientists studied the spleens of birds that were killed in accidents.<br>
-              ④ Scientists found that the spleen is an indication of the creature's health.</li>
-            <li>下線部 (3) の具体的な理由を、25字以内の日本語で答えなさい。</li>
-            <li>下線部 (4) の具体的な内容として正しいものを2つ選びなさい。<br>
-              ① The spleens of birds killed in accidents were much smaller than those killed by cats.<br>
-              ② The spleens of birds killed by cats were three times larger than those killed in accidents.<br>
-              ③ Birds that were caught by cats were not as healthy as those killed in accidents.<br>
-              ④ Young birds were mostly killed by cats.<br>
-              ⑤ Most of the birds killed in accidents were young.<br>
-              ⑥ Half of the birds killed in accidents were young.</li>
-            <li>本文の内容と一致するものにはTを、一致しないものにはFをつけなさい。<br>
-              ① Until recently, there was no proof that birds that become prey are young, old or sick.<br>
-              ② French scientists used the spleen to find out if young birds were sick.<br>
-              ③ The larger the size of the spleen, the younger and healthier the bird is.<br>
-              ④ Birds that are not young or sick are usually able to escape predators.</li>
-          </ol>
           <button class="qa-toggle">答え・根拠を見る</button>
           <div class="qa-content">
-            <ol>
-              <li><code>animals hunting for prey always catch the ones that are young, old or sick</code>（15語以内）</li>
-              <li><strong>④</strong>（脾臓が健康の指標であることは「選んだ理由」であり、研究で発見した証明方法ではない）</li>
-              <li>解答例：<strong>健康な鳥ほど脾臓が大きく、健康状態が分かるから。</strong>（24字）</li>
-              <li><strong>③・⑥</strong>（①②は大小が逆、⑤は「半分が幼鳥・半分が成鳥」なので×）</li>
-              <li><strong>① T ／ ② F ／ ③ F ／ ④ T</strong><br><span class="warn">※③ひっかけ注意：</span>「脾臓が大きいほど若い（younger）」とは書かれていない。</li>
-            </ol>
+            <strong>【教科書 Structure & Comprehension】</strong>
+            <ul>
+              <li>Structure：Body 1 ＝ <strong>② situation in Africa</strong> ／ Body 2 ＝ <strong>③ Lee's shoes</strong></li>
+              <li>A (Fill in the blanks)：① <code>Africa</code>（または <code>rural Africa</code>） ② <code>walk</code> ③ <code>shoes</code> ④ <code>unpaved</code> ⑤ <code>wore</code> ⑥ <code>learn</code> ⑦ <code>tough shoes</code> ⑧ <code>adjusted</code> ⑨ <code>leather</code> ⑩ <code>adjustable</code> ⑪ <code>for free</code> ⑫ <code>simple</code> ⑬ <code>solve</code></li>
+              <li>B 1. By offering primary education free of charge.</li>
+              <li>B 2. Because there are few schools and poor public transportation.</li>
+              <li>B 3. They might pick up parasites from the ground (and cannot walk far).</li>
+              <li>B 4. For at least five years.</li>
+            </ul>
+            <hr style="border-color:var(--border); margin:10px 0;">
+            <strong>【ワークブック p.43・45】</strong>
+            <ul>
+              <li>p.43 B 1. (1) <strong>①</strong> ／ (2) <strong>③</strong></li>
+              <li>p.43 Summary：ア 初等教育 ／ イ 就学率 ／ ウ 農村（地方） ／ エ 家にいなければならない ／ オ 公共交通機関 ／ カ 乏しい（不十分） ／ キ 丈夫 ／ ク 未舗装の道 ／ ケ 荒れた小道 ／ コ 履けなくなる ／ サ 援助機関 ／ シ 提供（寄付）</li>
+              <li>p.45 B 1. (1) <strong>③</strong> ／ (2) <strong>①</strong></li>
+              <li>p.45 Summary：ア 穴 ／ イ 合わない ／ ウ 寄生虫 ／ エ 調節 ／ オ 丈夫 ／ カ 革とゴム ／ キ 上部 ／ ク かかと ／ ケ 少なくとも ／ コ 無料 ／ サ シンプル ／ シ 複雑</li>
+            </ul>
           </div>
-        </div>
-        <h3>👨‍🏫 先生の狙い目：指示語＆重要文法</h3>
-        <div class="teacher-box">
-          <strong>🔍 指示語・代名詞の見分け</strong>
-          <ul>
-            <li><code>[1] the <strong>ones</strong> that are young, old or sick</code> → <code>ones</code> ＝ <code>animals</code>（獲物となる動物たち）。</li>
-            <li><code>[1] <strong>it</strong> would be difficult for those creatures to escape</code> → <code>it</code> ＝ <strong>形式主語</strong>（真主語は <code>to escape ...</code>）。</li>
-            <li><code>[2] compared the birds killed by cats with <strong>those</strong> killed in accidents</code> → <code>those</code> ＝ <code>the birds</code>。</li>
-            <li><code>[3] larger spleens than <strong>those</strong> which keep getting sick</code> → <code>those</code> ＝ <code>birds</code>。</li>
-            <li><code>[4] smaller than <strong>those</strong> killed in accidents</code> → <span class="warn">★ひっかけ注意！</span> ここは「鳥」ではなく <strong><code>the spleens (of birds)</code>（鳥の脾臓）</strong>！</li>
-          </ul>
-          <strong>✏️ 文法チェック</strong>
-          <ul>
-            <li><code>killed by cats</code>：過去分詞の後置修飾（「ネコに殺された鳥」）。</li>
-            <li><code>could find out <strong>if</strong> the birds ... were healthy or sick</code>：名詞節の <code>if</code>（「〜かどうか」）。</li>
-          </ul>
         </div>
       </section>
 
-      <!-- Section 10 -->
-      <section class="card" data-scope="eng" data-section="sec10">
+      <!-- Lesson 22 -->
+      <section class="card" data-section="l22">
         <div class="sec-header">
           <div>
-            <h2 class="sec-title">Section 10：睡眠時間と子どもの行動</h2>
-            <div class="sec-meta">p.30-31 ／ 福井県立大学（327 words）</div>
+            <h2 class="sec-title">Lesson 22：Harriet Tubman</h2>
+            <div class="sec-meta">教科書・ワークブック p.61, 63, 65（476 words）</div>
           </div>
-          <label class="check-label"><input type="checkbox" class="eng-check" data-id="sec10"> 復習完了</label>
+          <label class="check-label"><input type="checkbox" class="done-check" data-id="l22"> 復習完了</label>
         </div>
-        <div class="summary-box"><strong>要点：</strong>心理学者のグルーバーが7〜11歳の子どもを対象に自宅で睡眠時間を1時間増減させる実験を5晩実施。わずか1時間の睡眠不足でも学校での感情コントロールや集中力が悪化し、睡眠は食事・運動と同じくらい重要だと結論づけた。</div>
-        <h3>📖 段落ごとの対訳（英語＋日本語）</h3>
-        <div class="para-list">
-          <div class="para-item">
-            <div class="para-num">[1]</div>
-            <div class="sent-pair"><div class="en-line"><span class="ul">(1) Is sleep important for children?</span></div><div class="ja-line"><span class="ul">(1) 睡眠は子どもにとって重要だろうか？</span></div></div>
-            <div class="sent-pair"><div class="en-line">A new study published in a well-known medical journal shows that children who do not get enough sleep have less control over their emotions and are less focused at school.</div><div class="ja-line">有名な医学専門誌に発表された新しい研究は、十分な睡眠をとっていない子どもたちは感情のコントロールがうまくできず、学校での集中力も低いことを示している。</div></div>
-            <div class="sent-pair"><div class="en-line">Generally, 10 to 11 hours of sleep per night is recommended for children aged 5 to 12, but are they getting enough?</div><div class="ja-line">一般的に、5〜12歳の子どもには1晩に10〜11時間の睡眠が推奨されているが、彼らは十分な睡眠をとれているのだろうか？</div></div>
-          </div>
-          <div class="para-item">
-            <div class="para-num">[2]</div>
-            <div class="sent-pair"><div class="en-line">Psychologist Reut Gruber conducted a study on sleep and children's behavior.</div><div class="ja-line">心理学者のロイト・グルーバーは、睡眠と子どもの行動に関する研究を行った。</div></div>
-            <div class="sent-pair"><div class="en-line">In the study, Gruber and her team either added or took away one hour of sleep in healthy children aged 7 to 11.</div><div class="ja-line">その研究で、グルーバーと彼女のチームは、7〜11歳の健康な子どもたちの睡眠時間を1時間増やすか、あるいは1時間減らすかした。</div></div>
-            <div class="sent-pair"><div class="en-line">They observed the children for five nights.</div><div class="ja-line">彼らは子どもたちを5晩にわたって観察した。</div></div>
-            <div class="sent-pair"><div class="en-line">The aim was to see if small changes in the amount of sleep could affect a child's behavior.</div><div class="ja-line">目的は、睡眠量の小さな変化が子どもの行動に影響を与えるかどうかを調べることだった。</div></div>
-            <div class="sent-pair"><div class="en-line">Before the survey began, the children were asked to sleep the same number of hours as they normally would.</div><div class="ja-line">調査が始まる前、子どもたちは普段と同じ時間数の睡眠をとるように求められた。</div></div>
-            <div class="sent-pair"><div class="en-line">Their teachers were asked to score the children on thoughtfulness, anger, and emotional reactions.</div><div class="ja-line">彼らの先生たちは、思いやり・怒り・感情的な反応について子どもたちを採点するよう求められた。</div></div>
-            <div class="sent-pair"><div class="en-line">After five nights, the teachers were asked to take the survey again.</div><div class="ja-line">5晩後、先生たちは再びアンケートに答えるよう求められた。</div></div>
-            <div class="sent-pair"><div class="en-line">Compared with their original scores, those who slept one hour less had worse behavior scores than those who were allowed to sleep an hour more.</div><div class="ja-line">当初の点数と比べると、睡眠時間が1時間少なかった子どもたちは、1時間多く寝ることを許された子どもたちよりも行動の点数が悪かった。</div></div>
-            <div class="sent-pair"><div class="en-line">The children with less sleep were more bad-tempered, frustrated, and had more problems paying attention.</div><div class="ja-line">睡眠が少ない子どもたちは、より機嫌が悪く、ストレスを抱えており、注意を払うことにもより多くの問題を抱えていた。</div></div>
-            <div class="sent-pair"><div class="en-line">The children with more sleep showed improvement in these areas.</div><div class="ja-line">睡眠が多い子どもたちは、これらの領域で改善を見せた。</div></div>
-          </div>
-          <div class="para-item">
-            <div class="para-num">[3]</div>
-            <div class="sent-pair"><div class="en-line"><span class="ul">(2) Gruber chose to study the children in their homes instead of inside a laboratory</span> because she wanted to measure how everyday changes might affect their behavior in the classroom.</div><div class="ja-line"><span class="ul">(2) グルーバーが研究室の中ではなく子どもたちの自宅で研究することを選んだのは</span>、日常的な変化が教室での行動にどう影響するかを測りたかったからである。</div></div>
-            <div class="sent-pair"><div class="en-line">"One more movie or one less game played before bed can change the way children focus and work with their teachers and classmates," says Gruber.</div><div class="ja-line">「寝る前に映画をもう1本見たり、ゲームを1回減らしたりすることが、子どもたちが集中して先生やクラスメートと取り組む方法を変えることがある」とグルーバーは言う。</div></div>
-            <div class="sent-pair"><div class="en-line">If less sleep leads to a drop in attention in class, children may miss out on learning and chances to be creative.</div><div class="ja-line">もし睡眠不足が授業中の注意力の低下につながれば、子どもたちは学びや創造性を発揮する機会を逃してしまうかもしれない。</div></div>
-            <div class="sent-pair"><div class="en-line">If they are easily irritated and frustrated because their bodies and brains are tired, they may not learn as much either.</div><div class="ja-line">体や脳が疲れていてイライラしたりストレスを抱えやすくなったりすれば、同じようにあまり多くを学べないかもしれない。</div></div>
-            <div class="sent-pair"><div class="en-line">Sleep, it seems, is just as important as diet and exercise in keeping the minds and bodies of children healthy.</div><div class="ja-line">どうやら睡眠は、子どもの心と体を健康に保つ上で、食事や運動と同じくらい重要であるようだ。</div></div>
-          </div>
-        </div>
-        <h3>📝 テキスト設問（p.31）＆ 答え</h3>
-        <div class="qa-box">
-          <ol style="margin:0 0 10px; padding-left:20px; font-size:0.9rem;">
-            <li>下線部 (1) に対する本文全体の結論として、最も適切な1文を本文から選び、その最初と最後の3語を書きなさい。</li>
-            <li>Gruberの行った実験の内容として、正しいものを2つ選びなさい。<br>
-              ① Children aged 5 to 12 took part in the study.<br>
-              ② Gruber's team took the children away to a special home to conduct the study.<br>
-              ③ Some children were asked to sleep more, and others were asked to sleep less.<br>
-              ④ Children were asked to get up one hour earlier or later than usual.<br>
-              ⑤ The children's parents were asked to observe their children's behavior at home.<br>
-              ⑥ The children's teachers were asked to score the children's behavior at school.</li>
-            <li>次の文の①〜④に入る語として、適切なものを選びなさい。<br>
-              According to Gruber, the children with ( ① ) sleep had ( ② ) problems paying attention, while the children with ( ③ ) sleep were ( ④ ) frustrated.<br>
-              ① (a) more (b) less ／ ② (a) more (b) fewer ／ ③ (a) more (b) less ／ ④ (a) more (b) less</li>
-            <li>下線部 (2) の理由は何か、40字以内の日本語で答えなさい。</li>
-            <li>Gruberの実験が示していることとして、正しいものにはTを、正しくないものにはFを書きなさい。<br>
-              ① By playing one more game before bed, children may become more irritated at school.<br>
-              ② Less sleep can be caused by lower attention in class.<br>
-              ③ Less sleep may lead to missing chances to be creative in school.<br>
-              ④ Sleeping a little longer every night can have a positive effect on children's behavior.</li>
-          </ol>
-          <button class="qa-toggle">答え・根拠を見る</button>
-          <div class="qa-content">
-            <ol>
-              <li>最初：<code>Sleep, it seems,</code> ／ 最後：<code>of children healthy.</code></li>
-              <li><strong>③・⑥</strong>（①は「7〜11歳」なので×）</li>
-              <li><strong>① (b) less ／ ② (a) more ／ ③ (a) more ／ ④ (b) less</strong></li>
-              <li>解答例：<strong>日常での睡眠の変化が、教室での子どもの行動にどう影響するか測りたかったから。</strong>（38字）</li>
-              <li><strong>① T ／ ② F ／ ③ T ／ ④ T</strong><br><span class="warn">※②ひっかけ注意：</span>因果が逆（授業の注意力低下は睡眠不足が原因）。</li>
-            </ol>
-          </div>
-        </div>
-        <h3>👨‍🏫 先生の狙い目：指示語＆重要文法</h3>
-        <div class="teacher-box">
-          <strong>🔍 指示語・代名詞の見分け</strong>
-          <ul>
-            <li><code>[1] are <strong>they</strong> getting enough?</code> → <code>they</code> ＝ <code>children aged 5 to 12</code>（<code>enough</code> の後に <code>sleep</code> が省略）。</li>
-            <li><code>[2] <strong>those</strong> who slept one hour less</code> → <code>those who ～</code> ＝「〜する人々（子どもたち）」。</li>
-            <li><code>[2] improvement in <strong>these areas</strong></code> → 機嫌・ストレス・注意力。</li>
-          </ul>
-          <strong>✏️ 文法チェック</strong>
-          <ul>
-            <li><code>were asked to sleep</code> / <code>allowed to sleep</code>：<code>ask/allow 人 to V</code> の受動態。</li>
-            <li><code><strong>Compared with</strong> their original scores</code>：分詞構文の慣用表現（「当初の点数と比べると」）。</li>
-            <li><code><strong>the way</strong> children focus and work</code>：<code>the way</code> の後ろに関係副詞 <code>how</code> が隠れている。</li>
-            <li><code>keeping the minds and bodies of children <strong>healthy</strong></code>：<code>keep O C</code>（Cは形容詞なので <code>healthily</code> にしない！）。</li>
-          </ul>
-        </div>
-      </section>
 
-      <!-- Section 11 -->
-      <section class="card" data-scope="eng" data-section="sec11">
-        <div class="sec-header">
-          <div>
-            <h2 class="sec-title">Section 11：ビリー・ジーン・キングと女子テニス</h2>
-            <div class="sec-meta">p.32-33 ／ 駒澤大学（349 words）</div>
-          </div>
-          <label class="check-label"><input type="checkbox" class="eng-check" data-id="sec11"> 復習完了</label>
-        </div>
-        <div class="summary-box"><strong>要点：</strong>エリート主義や「えせアマチュア制度（裏金）」、さらに男子の12分の1以下という男女賞金格差に立ち向かったビリー・ジーン・キング。仲間と新ツアーを立ち上げて集客力を証明し、女子スポーツに敬意とプロ制度をもたらした。</div>
-        <h3>📖 段落ごとの対訳（英語＋日本語）</h3>
+        <h3>📖 本文 1文ずつ対訳</h3>
         <div class="para-list">
           <div class="para-item">
             <div class="para-num">[1]</div>
-            <div class="sent-pair"><div class="en-line">In the 1950s, tennis was a country-club game.</div><div class="ja-line">1950年代、テニスはカントリークラブのスポーツだった。</div></div>
-            <div class="sent-pair"><div class="en-line">It was mainly a sport for the wealthy.</div><div class="ja-line">それは主に裕福な人々のためのスポーツだった。</div></div>
-            <div class="sent-pair"><div class="en-line">Billie Jean King didn't belong to a country club.</div><div class="ja-line">ビリー・ジーン・キングはカントリークラブに所属していなかった。</div></div>
-            <div class="sent-pair"><div class="en-line">She learned to play tennis on public courts in California.</div><div class="ja-line">彼女はカリフォルニアの公営コートでテニスのやり方を学んだ。</div></div>
-            <div class="sent-pair"><div class="en-line">When she entered tennis tournaments in 1955, she ran into some unkind treatment.</div><div class="ja-line">1955年にテニスの大会に出場したとき、彼女は不親切で不当な扱いを受けた。</div></div>
-            <div class="sent-pair"><div class="en-line">But <span class="ul">(1) King was a fighter</span> and she fought her way to the top of the tennis world.</div><div class="ja-line">しかし <span class="ul">(1) キングは闘う人であり</span>、戦い抜いてテニス界の頂点へと上り詰めた。</div></div>
-            <div class="sent-pair"><div class="en-line">She fought against elitism in tennis and she fought for equality for women in sports, as well as professionalism in tennis.</div><div class="ja-line">彼女はテニス界のエリート主義と戦い、スポーツにおける女性の平等、そしてテニス界のプロ制度のために戦った。</div></div>
+            <div class="sent-pair"><div class="en-line">No black woman has ever appeared on the U.S. banknote, but this situation may soon change.</div><div class="ja-line">アメリカの紙幣に黒人女性が登場したことは一度もないが、この状況は間もなく変わるかもしれない。</div></div>
+            <div class="sent-pair"><div class="en-line">Many people in the U.S. have been campaigning to see a certain black woman on the front of a bill.</div><div class="ja-line">アメリカの多くの人々が、ある黒人女性の姿を紙幣の表に載せようと運動を続けている。</div></div>
+            <div class="sent-pair"><div class="en-line">The woman's name is Harriet Tubman.</div><div class="ja-line">その女性の名前はハリエット・タブマンである。</div></div>
           </div>
           <div class="para-item">
             <div class="para-num">[2]</div>
-            <div class="sent-pair"><div class="en-line">The big tournaments — for men and women — were open only to amateurs.</div><div class="ja-line">男女ともに大きな大会はアマチュアにしか開かれていなかった。</div></div>
-            <div class="sent-pair"><div class="en-line">That meant that champions played for the love of the game — not for money.</div><div class="ja-line">それは、チャンピオンたちが競技への愛のためにプレーし、お金のためではないということを意味していた。</div></div>
-            <div class="sent-pair"><div class="en-line">(If you accepted money, you could not play in the tournament.)</div><div class="ja-line">（お金を受け取れば、その大会には出場できなかった。）</div></div>
-            <div class="sent-pair"><div class="en-line">That was fine for those who were rich, but very hard on everybody else.</div><div class="ja-line">それは金持ちにとっては問題なかったが、他のすべての人にとっては非常に厳しいものだった。</div></div>
-            <div class="sent-pair"><div class="en-line">By the 1960s, the United States Lawn Tennis Association (USLTA), was <span class="ul">(2) paying the top men and women players "under the table."</span></div><div class="ja-line">1960年代までに、全米テニス協会（USLTA）は <span class="ul">(2) 男女のトップ選手に「こっそり」お金を払っていた。</span></div></div>
-            <div class="sent-pair"><div class="en-line">King disliked that practice; she said it kept tennis from becoming professional.</div><div class="ja-line">キングはその慣習を嫌った。それはテニスがプロ化するのを妨げていると彼女は言った。</div></div>
-            <div class="sent-pair"><div class="en-line">She called it "shamateurism."</div><div class="ja-line">彼女はそれを「えせアマチュア制度（シャマチュアリズム）」と呼んだ。</div></div>
-            <div class="sent-pair"><div class="en-line">She said it wasn't fair.</div><div class="ja-line">彼女はそれが不公平だと言った。</div></div>
-            <div class="sent-pair"><div class="en-line">In 1968, tennis became an open sport.</div><div class="ja-line">1968年、テニスはオープン化されたスポーツになった。</div></div>
-            <div class="sent-pair"><div class="en-line">"Amateurism" was finished and anyone who qualified could compete for money prizes.</div><div class="ja-line">「アマチュア制度」は終わり、予選を通過した誰でも賞金をかけて競えるようになった。</div></div>
+            <div class="sent-pair"><div class="en-line">Harriet was born around 1820 in Maryland, one of the Southern states of the U.S.</div><div class="ja-line">ハリエットは1820年頃、アメリカの南部諸州の1つであるメリーランド州で生まれた。</div></div>
+            <div class="sent-pair"><div class="en-line">Being the daughter of slaves, Harriet was also a slave.</div><div class="ja-line">奴隷の娘であったため、ハリエットもまた奴隷だった。</div></div>
+            <div class="sent-pair"><div class="en-line">In those days, slavery was legal in the South, and black people were bought and sold as property.</div><div class="ja-line">当時、南部では奴隷制が合法であり、黒人は財産として売り買いされていた。</div></div>
+            <div class="sent-pair"><div class="en-line">Many were forced to work under harsh conditions.</div><div class="ja-line">多くの人が過酷な条件のもとで働かされていた。</div></div>
           </div>
           <div class="para-item">
             <div class="para-num">[3]</div>
-            <div class="sent-pair"><div class="en-line">Now women players faced <span class="ul">(3) another problem</span>.</div><div class="ja-line">今や女子選手たちは <span class="ul">(3) 別の問題</span> に直面した。</div></div>
-            <div class="sent-pair"><div class="en-line">The prizes for the winners of men's tennis tournaments were as much as twelve times higher than those of women's tournaments.</div><div class="ja-line">男子テニスの大会の優勝賞金は、女子の大会の最大12倍も高かったのである。</div></div>
-            <div class="sent-pair"><div class="en-line">The USLTA and most male tennis players said that women's tennis wasn't as good as men's tennis.</div><div class="ja-line">USLTAとほとんどの男子テニス選手たちは、女子テニスは男子テニスほどレベルが高くないと言った。</div></div>
-            <div class="sent-pair"><div class="en-line">They said that spectators weren't interested in watching women playing tennis.</div><div class="ja-line">観客は女性がテニスをするのを見ることに興味がない、と言ったのだ。</div></div>
+            <div class="sent-pair"><div class="en-line">In 1849, when Harriet was almost 30 years old, her owner died.</div><div class="ja-line">ハリエットが30歳近くになった1849年、彼女の所有者が亡くなった。</div></div>
+            <div class="sent-pair"><div class="en-line">Before she could be sold to a new white owner, Harriet decided to escape from the South to the North.</div><div class="ja-line">新しい白人の所有者に売られる前に、ハリエットは南部から北部へ逃亡することを決意した。</div></div>
+            <div class="sent-pair"><div class="en-line">In the South, where plantations were a major source of income, slavery was still common.</div><div class="ja-line">プランテーション（大農園）が主な収入源だった南部では、奴隷制は依然として一般的だった。</div></div>
+            <div class="sent-pair"><div class="en-line">In the North, however, where modern industries were the main source of income, slavery had virtually been abolished.</div><div class="ja-line">しかし、近代工業が主な収入源だった北部では、奴隷制は実質的に廃止されていた。</div></div>
           </div>
           <div class="para-item">
             <div class="para-num">[4]</div>
-            <div class="sent-pair"><div class="en-line">Billie Jean King said they were wrong.</div><div class="ja-line">ビリー・ジーン・キングは、彼らが間違っていると言った。</div></div>
-            <div class="sent-pair"><div class="en-line">She and eight other top women players quit the USLTA-sponsored tournaments.</div><div class="ja-line">彼女と他の8人のトップ女子選手たちは、USLTAが後援する大会から撤退した。</div></div>
-            <div class="sent-pair"><div class="en-line">They took a chance and formed their own tennis tour.</div><div class="ja-line">彼女たちは思い切って自分たち自身のテニスツアーを結成した。</div></div>
-            <div class="sent-pair"><div class="en-line">They proved that women's tennis did attract fans.</div><div class="ja-line">彼女たちは女子テニスが確かにファンを惹きつけることを証明した。</div></div>
-            <div class="sent-pair"><div class="en-line">Crowds cheered the women on.</div><div class="ja-line">観衆は女性選手たちに声援を送った。</div></div>
-            <div class="sent-pair"><div class="en-line">Finally, the USLTA began to agree to women's demands.</div><div class="ja-line">ついに、USLTAは女性たちの要求に同意し始めた。</div></div>
+            <div class="sent-pair"><div class="en-line">It was not easy for slaves to escape to the North.</div><div class="ja-line">奴隷が北部へ逃亡するのは簡単ではなかった。</div></div>
+            <div class="sent-pair"><div class="en-line">If caught, they would be taken back to their owners and cruelly punished.</div><div class="ja-line">もし捕まれば、所有者のもとへ連れ戻され、残酷な罰を受けることになる。</div></div>
+            <div class="sent-pair"><div class="en-line">However, Harriet was lucky.</div><div class="ja-line">しかし、ハリエットは幸運だった。</div></div>
+            <div class="sent-pair"><div class="en-line">She received help from a group that assisted escaping slaves.</div><div class="ja-line">彼女は逃亡する奴隷を助けるグループから支援を受けた。</div></div>
+            <div class="sent-pair"><div class="en-line">Thanks to this, she succeeded in reaching Philadelphia in the North.</div><div class="ja-line">このおかげで、彼女は北部のフィラデルフィアにたどり着くことに成功した。</div></div>
+            <div class="sent-pair"><div class="en-line">For the first time in her life, she was free.</div><div class="ja-line">生まれて初めて、彼女は自由になったのである。</div></div>
+            <div class="sent-pair"><div class="en-line">"I looked at my hands to see if I was the same person.... I felt like I was in heaven," she said.</div><div class="ja-line">「同じ自分なのか確かめるために自分の手を見た……天国にいるような気分だった」と彼女は語った。</div></div>
           </div>
           <div class="para-item">
             <div class="para-num">[5]</div>
-            <div class="sent-pair"><div class="en-line">In 1972, <i>Sports Illustrated</i> named Billie Jean King its first Sportswoman of the Year.</div><div class="ja-line">1972年、『スポーツ・イラストレイテッド』誌はビリー・ジーン・キングを同誌初の「スポーツウーマン・オブ・ザ・イヤー」に選出した。</div></div>
-            <div class="sent-pair"><div class="en-line">When she retired in 1984, King had won nine championships in the United States and had a shelf full of other trophies.</div><div class="ja-line">1984年に引退したとき、キングはアメリカで9つの選手権を制し、棚いっぱいの他のトロフィーを手にしていた。</div></div>
-            <div class="sent-pair"><div class="en-line">She had helped bring respect and professionalism to women's athletics.</div><div class="ja-line">彼女は女子スポーツ競技に敬意とプロ制度をもたらすのに貢献したのだった。</div></div>
+            <div class="sent-pair"><div class="en-line">The group that helped Harriet was known as the "Underground Railroad."</div><div class="ja-line">ハリエットを助けたグループは「地下鉄道」として知られていた。</div></div>
+            <div class="sent-pair"><div class="en-line">It included white people opposed to slavery and former slaves.</div><div class="ja-line">それには奴隷制に反対する白人や元奴隷が含まれていた。</div></div>
+            <div class="sent-pair"><div class="en-line">Group members formed a railroad-like system.</div><div class="ja-line">グループのメンバーは鉄道のような仕組みを作っていた。</div></div>
+            <div class="sent-pair"><div class="en-line">"Conductors" relayed "passengers" northward from one region to the next, where "stationmasters" provided a place for passengers to hide.</div><div class="ja-line">「車掌」が「乗客」をある地域から次の地域へと北へ向かってリレーし、そこでは「駅長」が乗客の隠れる場所を提供した。</div></div>
+            <div class="sent-pair"><div class="en-line">In this way, slaves were guided to safety in the North.</div><div class="ja-line">このようにして、奴隷たちは北部の安全な場所へと導かれた。</div></div>
+          </div>
+          <div class="para-item">
+            <div class="para-num">[6]</div>
+            <div class="sent-pair"><div class="en-line">After her escape, Harriet worried about the many black slaves remaining in the South.</div><div class="ja-line">逃亡後、ハリエットは南部に残っている多くの黒人奴隷たちのことを心配した。</div></div>
+            <div class="sent-pair"><div class="en-line">She knew that it would be dangerous for her to help them, but she decided to join the Underground Railroad as a conductor.</div><div class="ja-line">彼らを助けることは自分にとって危険だと分かっていたが、彼女は車掌として地下鉄道に加わることを決めた。</div></div>
+            <div class="sent-pair"><div class="en-line">By the time she was about 40, she had made almost 20 trips to the South and helped many black slaves escape to the North.</div><div class="ja-line">40歳頃までに、彼女は南部へ約20回も足を運び、多くの黒人奴隷が北部へ逃亡するのを助けた。</div></div>
+            <div class="sent-pair"><div class="en-line">A large reward was offered for her capture, but she was a master of disguise and was never once found.</div><div class="ja-line">彼女の逮捕には多額の懸賞金が懸けられたが、彼女は変装の達人であり、一度も見つかることはなかった。</div></div>
+          </div>
+          <div class="para-item">
+            <div class="para-num">[7]</div>
+            <div class="sent-pair"><div class="en-line">As time went by, the conflict between the North and the South over slavery intensified.</div><div class="ja-line">時が経つにつれ、奴隷制をめぐる北部と南部の対立は激化した。</div></div>
+            <div class="sent-pair"><div class="en-line">In 1861, the American Civil War broke out.</div><div class="ja-line">1861年、アメリカの南北戦争が勃発した。</div></div>
+            <div class="sent-pair"><div class="en-line">Harriet assisted the Northern army as a cook and a nurse.</div><div class="ja-line">ハリエットは料理人や看護師として北軍を支援した。</div></div>
+            <div class="sent-pair"><div class="en-line">In 1863, while the war continued, President Lincoln issued the Emancipation Proclamation; and in 1865, the war ended with the North's victory.</div><div class="ja-line">戦争が続く1863年、リンカーン大統領が奴隷解放宣言を発布し、1865年に戦争は北部の勝利で終結した。</div></div>
+            <div class="sent-pair"><div class="en-line">Slavery was soon abolished across the whole country.</div><div class="ja-line">間もなく奴隷制は国全体で廃止された。</div></div>
+          </div>
+          <div class="para-item">
+            <div class="para-num">[8]</div>
+            <div class="sent-pair"><div class="en-line">Until her death in 1913, Harriet never stopped fighting for the rights of oppressed black people and women.</div><div class="ja-line">1913年に亡くなるまで、ハリエットは虐げられた黒人や女性の権利のために戦うことを決してやめなかった。</div></div>
+            <div class="sent-pair"><div class="en-line">Now, more than a century later, how would Harriet see today's U.S. and the modern world?</div><div class="ja-line">1世紀以上経った今、ハリエットは今日のアメリカや現代の世界をどう見るだろうか？</div></div>
           </div>
         </div>
-        <h3>📝 テキスト設問（p.33）＆ 答え</h3>
+
+        <div class="warn-box">
+          <strong>⚠️ ワークブック書き込みの要修正チェック（テスト前にここだけ直そう！）</strong><br>
+          ・<strong>p.61 B 1.(2)</strong>：なぜ奴隷だったか？ → <code>(2)</code> ではなく <strong>③ Because her parents were slaves.</strong><br>
+          ・<strong>p.61 Summary カ</strong>：売り買いされていたのは「娘」ではなく <strong>黒人</strong>（<code>black people</code>）<br>
+          ・<strong>p.63 Summary コ</strong>：地下鉄道のメンバーは「農民」ではなく <strong>元奴隷</strong>（<code>former slaves</code>）<br>
+          ・<strong>p.65 B 1.(2)</strong>：奴隷制が全土で廃止されたのはいつ？ → <code>(1)</code> ではなく <strong>② Soon after the Civil War ended.</strong>（戦争終了直後）
+        </div>
+
+        <h3>✅ 教科書＆ワークブック（p.61・63・65）答え</h3>
         <div class="qa-box">
-          <ol style="margin:0 0 10px; padding-left:20px; font-size:0.9rem;">
-            <li>下線部 (1) の具体的な内容として、最も適切なものを選びなさい。<br>
-              ① 不当な扱いに屈しなかった　② すべての試合に勝った　③ ファイトあふれるプレーが持ち味だった　④ 審判によくクレームをつけた</li>
-            <li>下線部 (2) の意味として、最も適切なものを選びなさい。<br>
-              ① 選手からわいろを渡す　② 選手にこっそりと金銭を払う　③ 選手に食事代を払う　④ 裕福な選手にだけ賞金を払う</li>
-            <li>下線部 (3) とは、具体的にはどのようなことか、20字以内の日本語で答えなさい。</li>
-            <li>Billie Jean King and other top women players ____.<br>
-              ① showed that women's tennis really could draw supporters.<br>
-              ② could not plan their own tennis tour and draw supporters.<br>
-              ③ stopped sponsoring the USLTA and accepted men's demands.<br>
-              ④ could not cheer the women on because there were no crowds.</li>
-            <li>Billie Jean King が女子テニス界にもたらしたものを端的に表した3語を、本文中から抜き出しなさい。</li>
-          </ol>
           <button class="qa-toggle">答え・根拠を見る</button>
           <div class="qa-content">
-            <ol>
-              <li><strong>①</strong>（不当な扱いに屈しなかった）</li>
-              <li><strong>②</strong>（<code>under the table</code>＝秘密裏に、こっそり）</li>
-              <li>解答例：<strong>男女で賞金額に大きな差があること。</strong>（18字）</li>
-              <li><strong>①</strong>（女子テニスが本当にファンを集められることを示した）</li>
-              <li><code>respect and professionalism</code>（3語）</li>
-            </ol>
+            <strong>【教科書 Comprehension】</strong>
+            <ul>
+              <li>A：1. <strong>①</strong> ／ 2. <strong>②</strong> ／ 3. <strong>③</strong> ／ 4. <strong>③</strong> ／ 5. <strong>③</strong> ／ 6. <strong>①</strong> ／ 7. <strong>①</strong>（④は「南部が勝った」なので×）</li>
+              <li>B (Title)：<strong>③ Harriet Tubman—A Woman of Strong Will and Action</strong></li>
+              <li>C (Vocabulary)：1. <code>conflict</code> ／ 2. <code>oppress</code> ／ 3. <code>property</code> ／ 4. <code>intensify</code> ／ 5. <code>disguise</code></li>
+            </ul>
+            <hr style="border-color:var(--border); margin:10px 0;">
+            <strong>【ワークブック p.61・63・65】</strong>
+            <ul>
+              <li>p.61 B 1. (1) <strong>①</strong> ／ (2) <strong>③</strong></li>
+              <li>p.61 Summary：ア 紙幣 ／ イ 黒人 ／ ウ 1820 ／ エ 奴隷 ／ オ 合法 ／ カ 黒人 ／ キ 所有者 ／ ク 北 ／ ケ 農園 ／ コ 普通のこと ／ サ 工業（工場） ／ シ 実質的に廃止</li>
+              <li>p.63 B 1. (1) <strong>③</strong> ／ (2) <strong>①</strong> ／ (3) <strong>②</strong></li>
+              <li>p.63 Summary：ア 北 ／ イ 所有者 ／ ウ 残酷な罰 ／ エ 逃亡奴隷を助ける ／ オ フィラデルフィア ／ カ 自由 ／ キ 天国 ／ ク 地下鉄道 ／ ケ 奴隷制に反対 ／ コ 元奴隷 ／ サ 車掌 ／ シ 北 ／ ス 隠れる（安全な）</li>
+              <li>p.65 B 1. (1) <strong>①</strong> ／ (2) <strong>②</strong></li>
+              <li>p.65 Summary：ア 車掌 ／ イ 20 ／ ウ 懸賞金 ／ エ 一度も ／ オ 変装 ／ カ 南北戦争 ／ キ 看護師 ／ ク 北 ／ ケ 奴隷解放宣言 ／ コ 北 ／ サ 廃止 ／ シ 1913 ／ ス 黒人（や女性）</li>
+            </ul>
           </div>
-        </div>
-        <h3>👨‍🏫 先生の狙い目：指示語＆重要文法</h3>
-        <div class="teacher-box">
-          <strong>🔍 指示語・代名詞の見分け</strong>
-          <ul>
-            <li><code>[2] King disliked <strong>that practice</strong>; she said <strong>it</strong> kept ... She called <strong>it</strong> "shamateurism."</code> → 3つとも<strong>「USLTAがトップ選手にこっそりお金を払っていた慣習」</strong>。</li>
-            <li><code>[3] higher than <strong>those</strong> of women's tournaments</code> → <span class="warn">★超頻出！</span> <code>those</code> ＝ <strong><code>the prizes</code>（優勝賞金）</strong>。<code>tournaments</code> ではない！</li>
-            <li><code>[3][4] <strong>They</strong> said ... / King said <strong>they</strong> were wrong.</code> → <code>The USLTA and most male tennis players</code>。</li>
-          </ul>
-          <strong>✏️ 文法チェック</strong>
-          <ul>
-            <li><code>women's tennis <strong>did attract</strong> fans</code>：<span class="warn">★先生大好き！</span> <strong>強調の <code>did</code></strong>（「本当にファンを惹きつけた」）。</li>
-            <li><code><strong>kept</strong> tennis <strong>from becoming</strong> professional</code>：<code>keep A from ～ing</code>（「Aが〜するのを妨げる」）。</li>
-            <li><code><strong>named</strong> Billie Jean King its first Sportswoman</code>：SVOC <code>name O C</code>（「OをCに選ぶ」）。</li>
-          </ul>
         </div>
       </section>
 
-      <!-- Section 12 -->
-      <section class="card" data-scope="eng" data-section="sec12">
+      <!-- 予想問題45選 -->
+      <section class="card" data-section="quiz">
         <div class="sec-header">
           <div>
-            <h2 class="sec-title">Section 12：旅と異文化理解</h2>
-            <div class="sec-meta">p.34-35 ／ 西南学院大学（382 words）</div>
+            <h2 class="sec-title">🎯 英コミュ 予想問題 45選（L11・L18・L22）</h2>
+            <div class="sec-meta">単語・熟語・文法・内容一致</div>
           </div>
-          <label class="check-label"><input type="checkbox" class="eng-check" data-id="sec12"> 復習完了</label>
-        </div>
-        <div class="summary-box"><strong>要点：</strong>大学時代のパリ旅行での友人の助言（現地語で挨拶すること）をきっかけに、言語だけでなく現地の習慣・マナーに従う大切さを知った筆者。旅は1つの疑問に答えると5つの新たな疑問を生む、終わりのない学びの冒険だと語る。</div>
-        <h3>📖 段落ごとの対訳（英語＋日本語）</h3>
-        <div class="para-list">
-          <div class="para-item">
-            <div class="para-num">[1]</div>
-            <div class="sent-pair"><div class="en-line">The first time I travelled to Europe, I was in college.</div><div class="ja-line">私が初めてヨーロッパへ旅をしたのは大学生のときだった。</div></div>
-            <div class="sent-pair"><div class="en-line">A former roommate had moved to Paris and offered to let me stay at her place if I could find enough money for the airfare.</div><div class="ja-line">かつてのルームメイトがパリに引っ越していて、航空運賃のお金さえ工面できれば彼女の家に泊めてあげると申し出てくれたのだ。</div></div>
-            <div class="sent-pair"><div class="en-line">She had to work during the day, so in the morning while we drank café au chocolat, she would write out a helpful list of notes to help me make my way around the city.</div><div class="ja-line">彼女は昼間働かなければならなかったので、朝、私たちがカフェ・オ・ショコラを飲んでいる間に、私が街をうまく移動できるように役に立つメモのリストを書き出してくれた。</div></div>
-            <div class="sent-pair"><div class="en-line">It contained directions, descriptions, and the translated phrases I would need to travel from point to point.</div><div class="ja-line">そこには道順や説明、そしてあちこち移動するのに必要な翻訳されたフレーズが書かれていた。</div></div>
-            <div class="sent-pair"><div class="en-line">Most importantly, though, she taught me the local etiquette.</div><div class="ja-line">しかし最も重要なことに、彼女は私に現地のマナーを教えてくれた。</div></div>
-            <div class="sent-pair"><div class="en-line">"When you enter a shop, be sure to greet the staff," she advised on the first day.</div><div class="ja-line">「お店に入ったら、必ず店員さんに挨拶しなさい」と彼女は初日にアドバイスした。</div></div>
-            <div class="sent-pair"><div class="en-line">"And when you leave, say good-bye or thank you. Always in French."</div><div class="ja-line">「そして出るときは、さようならかありがとうを言うの。必ずフランス語でね。」</div></div>
-            <div class="sent-pair"><div class="en-line">It was simple advice, meant to show I was acknowledging their culture, and it turned out to be very valuable.</div><div class="ja-line">それは、私が彼らの文化を認めていることを示すためのシンプルなアドバイスだったが、非常に価値のあるものになった。</div></div>
-          </div>
-          <div class="para-item">
-            <div class="para-num">[2]</div>
-            <div class="sent-pair"><div class="en-line">Since then I have made it a point not just to try to learn the language of where I am visiting, but to learn the customs as well.</div><div class="ja-line">それ以来、私は訪れている場所の言語を学ぼうとするだけでなく、習慣も学ぶことを心がけてきた。</div></div>
-            <div class="sent-pair"><div class="en-line">I eat the way the local people eat: for example, eating only with my right hand in India.</div><div class="ja-line">私は現地の人々が食べるように食べる。例えばインドでは右手だけで食べる。</div></div>
-            <div class="sent-pair"><div class="en-line">I dress the way they dress: for example, I would not dream of packing shorts or white socks for a trip to Paris.</div><div class="ja-line">彼らが着るように着る。例えばパリへの旅行にショートパンツや白い靴下を荷造りするなんて夢にも思わないだろう。</div></div>
-            <div class="sent-pair"><div class="en-line">Over the years, observing the culture of a destination has helped me see places from a local's perspective and made me <span class="ul">(1) appreciate</span> another way of seeing that culture.</div><div class="ja-line">何年もかけて、旅先の文化の決まりに従うことは、私がその場所を現地の人の視点から見る助けとなり、その文化を見る別の見方を <span class="ul">(1) 理解する（良さを認める）</span> ようにさせてくれた。</div></div>
-          </div>
-          <div class="para-item">
-            <div class="para-num">[3]</div>
-            <div class="sent-pair"><div class="en-line">But the biggest thing I have learned through travel is that I still have a lot to learn.</div><div class="ja-line">しかし、旅を通して私が学んだ最も大きなことは、自分にはまだ学ぶべきことがたくさんあるということだ。</div></div>
-            <div class="sent-pair"><div class="en-line"><span class="ul">(2) Travel seems to answer one question and ask five back.</span></div><div class="ja-line"><span class="ul">(2) 旅は1つの疑問に答えてくれて、5つの疑問を問い返してくるように思える。</span></div></div>
-            <div class="sent-pair"><div class="en-line">For instance, while in Seattle, I learned about a local variety of shellfish, and through my questions I also learned the fascinating story of how they are farmed.</div><div class="ja-line">例えば、シアトルにいたとき、私は地元の種類の貝について学び、自分の質問を通してそれらがどのように養殖されているかというおもしろい話も知った。</div></div>
-            <div class="sent-pair"><div class="en-line">That is a small example, but it makes a point: the very act of learning something new can be a wonderful adventure that branches off in many directions.</div><div class="ja-line">それは小さな例だが、ある重要な点を示している。つまり、何か新しいことを学ぶという行為そのものが、多くの方向へと枝分かれしていく素晴らしい冒険になり得るということだ。</div></div>
-          </div>
-          <div class="para-item">
-            <div class="para-num">[4]</div>
-            <div class="sent-pair"><div class="en-line">Someone once told me to travel as much as possible while I was young so that I would not want to when I got older.</div><div class="ja-line">かつてある人が私に、年を取ったときに行きたくならないように、若いうちにできるだけたくさん旅をしなさいと言った。</div></div>
-            <div class="sent-pair"><div class="en-line"><span class="ul">(3) What I have learned</span> is that once you start travelling, you become so keen on learning about the world and its diversity that you are often not able to stop.</div><div class="ja-line"><span class="ul">(3) 私が学んだこと</span> は、一度旅を始めると、世界とその多様性について学ぶことにとても夢中になり、しばしばやめられなくなるということだ。</div></div>
-          </div>
-        </div>
-        <h3>📝 テキスト設問（p.35）＆ 答え</h3>
-        <div class="qa-box">
-          <ol style="margin:0 0 10px; padding-left:20px; font-size:0.9rem;">
-            <li>According to paragraph 1, the author's friend ...<br>
-              ① worked at a restaurant.　② taught her all about French etiquette.<br>
-              ③ became her guide at shops.　④ gave her a valuable piece of advice on manners.</li>
-            <li>What does (1) appreciate in paragraph 2 mean?<br>
-              ① thank　② understand　③ look at　④ master</li>
-            <li>(2) Travel seems to answer one question and ask five back in paragraph 3 means ...<br>
-              ① even when I ask just one question, I get lots of answers.<br>
-              ② when I get an answer to a question, I want to know much more.<br>
-              ③ when I answer one question, I get five questions in return.<br>
-              ④ I have to answer five questions in order to get an answer to one question.</li>
-            <li>下線部 (3) の具体的な内容を、40字以内の日本語で答えなさい。</li>
-            <li>旅に関する意見として、筆者の考えと一致するものをすべて選びなさい。<br>
-              ① 旅をするためには、現地の言語を身につけることが最も重要だ。<br>
-              ② 旅をしている時は、現地の人々と同じようにふるまうとよい。<br>
-              ③ 旅をすることで、現地の文化について別の角度から考えることができる。<br>
-              ④ 旅をすることは、新たなことを学ぶきっかけになる。<br>
-              ⑤ 年を取ったら旅をしなくていいよう、若い時にたくさん旅をしておくべきだ。</li>
-          </ol>
-          <button class="qa-toggle">答え・根拠を見る</button>
-          <div class="qa-content">
-            <ol>
-              <li><strong>④</strong>（マナーに関する価値あるアドバイスをくれた）</li>
-              <li><strong>② understand</strong>（文化の別の見方を理解する）</li>
-              <li><strong>②</strong>（1つの疑問の答えを得ると、もっと多くのことを知りたくなる）</li>
-              <li>解答例：<strong>一度旅を始めると、世界の多様性を学ぶことに夢中になり、やめられなくなること。</strong>（38字）</li>
-              <li><strong>②・③・④</strong>（①「最も重要」ではない、⑤は本文と逆）</li>
-            </ol>
-          </div>
-        </div>
-        <h3>👨‍🏫 先生の狙い目：指示語＆重要文法</h3>
-        <div class="teacher-box">
-          <strong>🔍 指示語・代名詞・省略</strong>
-          <ul>
-            <li><code>[1] <strong>It</strong> contained directions ...</code> → <code>It</code> ＝ <code>a helpful list of notes</code>。</li>
-            <li><code>[1] <strong>It</strong> was simple advice ... and <strong>it</strong> turned out to be very valuable.</code> → 仏語で挨拶・感謝する助言。</li>
-            <li><code>[3] how <strong>they</strong> are farmed</code> → <code>they</code> ＝ <code>a local variety of shellfish</code>（地元の貝）。</li>
-            <li><code>[4] so that I would not <strong>want to</strong> when I got older</code> → <code>want to</code> の後ろに <strong><code>travel</code> が省略</strong>。</li>
-          </ul>
-          <strong>✏️ 文法チェック</strong>
-          <ul>
-            <li><code><strong>make it a point</strong> not just to learn ..., but to learn ... as well</code>：<strong>形式目的語 <code>it</code></strong>。</li>
-            <li><code>offered to <strong>let me stay</strong></code> / <code><strong>made me appreciate</strong></code>：使役動詞 <code>let/make O 原形</code>。</li>
-            <li><code><strong>What</strong> I have learned is <strong>that</strong> ...</code>：関係代名詞 <code>What</code> ＋補語の <code>that</code> 節。</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Section 13 -->
-      <section class="card" data-scope="eng" data-section="sec13">
-        <div class="sec-header">
-          <div>
-            <h2 class="sec-title">Section 13：なぜ「聞き上手」は少ないのか</h2>
-            <div class="sec-meta">p.36-37 ／ 神戸学院大学（294 words）</div>
-          </div>
-          <label class="check-label"><input type="checkbox" class="eng-check" data-id="sec13"> 復習完了</label>
-        </div>
-        <div class="summary-box"><strong>要点：</strong>話し上手より聞き上手が少ない理由は2つ。①話す側の訓練ばかり重視されること。②人の思考速度が話す速度の4倍（毎分約125語に対して400語分）もあるため、余った時間で意識が別の方向へ飛んで聞き逃してしまうこと。</div>
-        <h3>📖 段落ごとの対訳（英語＋日本語）</h3>
-        <div class="para-list">
-          <div class="para-item">
-            <div class="para-num">[1]</div>
-            <div class="sent-pair"><div class="en-line">If you've ever been talking to someone and suddenly had the very uncomfortable feeling that <span class="ul">(1) you had completely lost his attention</span> — or never had it from the beginning — you were probably reluctant to ask, "Are you listening to me?"</div><div class="ja-line">もし誰かに話しかけていて、突然、<span class="ul">(1) 相手の注意を完全に失ってしまった</span>――あるいは最初から引きつけられていなかった――という非常に気まずい感覚を持ったことがあるなら、あなたはおそらく「私の話を聞いていますか？」と尋ねるのをためらっただろう。</div></div>
-            <div class="sent-pair"><div class="en-line">No one likes to feel that he is wasting his words.</div><div class="ja-line">自分の言葉を無駄にしていると感じるのが好きな人などいない。</div></div>
-            <div class="sent-pair"><div class="en-line">Everyone wants to communicate with a person who listens and lets you know that he is listening and understanding and thinking about what you are saying.</div><div class="ja-line">誰もが、話を聞き、自分が聞いて理解し、あなたの言っていることについて考えていることを示してくれる人とコミュニケーションを取りたいと思っている。</div></div>
-          </div>
-          <div class="para-item">
-            <div class="para-num">[2]</div>
-            <div class="sent-pair"><div class="en-line">Why then are there fewer good listeners than there are good talkers?</div><div class="ja-line">ではなぜ、話し上手よりも聞き上手の方が少ないのだろうか？</div></div>
-            <div class="sent-pair"><div class="en-line"><span class="ul">(2) One reason</span> might be that we generally place more emphasis on developing the skills of conversation from the talking point of view than we do from the listening point of view.</div><div class="ja-line"><span class="ul">(2) 1つの理由</span>は、私たちが概して会話のスキルを伸ばす際に、聞く立場からよりも話す立場からの方に重点を置いているからかもしれない。</div></div>
-            <div class="sent-pair"><div class="en-line">And <span class="ul">(3) another reason</span> could be that it actually is easier to talk than to listen.</div><div class="ja-line">そして <span class="ul">(3) もう1つの理由</span>は、実際には聞くことよりも話すことの方が簡単だからかもしれない。</div></div>
-          </div>
-          <div class="para-item">
-            <div class="para-num">[3]</div>
-            <div class="sent-pair"><div class="en-line">According to researchers, it is harder for us to listen than to talk because we actually can listen faster than we can speak.</div><div class="ja-line">研究者たちによれば、話すことよりも聞くことの方が私たちにとって難しいのは、私たちが実際に話す速さよりも速く聞くことができるからである。</div></div>
-            <div class="sent-pair"><div class="en-line">The speed of our speech is about 125 words a minute, but our thinking processes occur at least four times faster than that.</div><div class="ja-line">私たちの話す速度は1分間に約125語だが、思考プロセスは少なくともその4倍の速さで起こる。</div></div>
-            <div class="sent-pair"><div class="en-line">In other words, in the same amount of time that it takes the other person to say 100 words to you, you have the capacity to listen to 400.</div><div class="ja-line">言い換えれば、相手があなたに100語を話すのと同じ時間の中で、あなたには400語を聞く能力がある。</div></div>
-            <div class="sent-pair"><div class="en-line">It's apparent that that leaves a whole lot of spare time for thinking, and that is where the trouble begins.</div><div class="ja-line">そのせいで考えるための余分な時間が大量に残ってしまうのは明らかであり、そこに問題が生じるのである。</div></div>
-          </div>
-          <div class="para-item">
-            <div class="para-num">[4]</div>
-            <div class="sent-pair"><div class="en-line">What often happens is that while someone is talking, the mind of the undisciplined listener begins to leave the speaker, then dart back, leave and dart back, again and again, until one time when it stays away a little bit too long.</div><div class="ja-line">よく起こるのは、誰かが話している間に、訓練されていない聞き手の意識が話し手から離れ始め、それから急に戻り、また離れて急に戻り……を何度も繰り返し、ついには少し長い間離れたままになってしまうということだ。</div></div>
-            <div class="sent-pair"><div class="en-line">Then it returns, only to find that the speaker is too far ahead and part of what he said has been missed.</div><div class="ja-line">そして意識が戻ったときには、話し手がずっと先まで進んでしまっていて、話の一部を聞き逃していたと気づくのである。</div></div>
-          </div>
-        </div>
-        <h3>📝 テキスト設問（p.37）＆ 答え</h3>
-        <div class="qa-box">
-          <ol style="margin:0 0 10px; padding-left:20px; font-size:0.9rem;">
-            <li>下線部 (1) の意味に最も近いものを選びなさい。<br>
-              ① 相手が何を言おうとしているのかさっぱりわからない。<br>
-              ② 相手があなたの話していることにまったく興味を示さない。<br>
-              ③ 相手が何に関心を持っているのかさっぱりわからない。<br>
-              ④ 相手が話していることはあなたにとって全然おもしろくない。</li>
-            <li>下線部 (2) の具体的な内容を、40字以内の日本語で答えなさい。</li>
-            <li>下線部 (3) の具体的な内容として、本文で述べられて<strong>いない</strong>ものを1つ選びなさい。<br>
-              ① It is harder to improve our speaking ability than our listening ability.<br>
-              ② Our thinking process is much faster than our speaking process.<br>
-              ③ It takes much more time to speak 100 words than to listen to 100 words.<br>
-              ④ When we listen to someone speaking, we have a lot of spare time to think.</li>
-            <li>次の英文が第4段落の内容と一致するように、( )に入る語句を [ ] から選び、必要に応じて適切な形にして入れなさい。（1回のみ使用）<br>
-              <code>[ listen / miss / pay attention / speak / think ]</code><br>
-              When we are ( ① ), we sometimes do not ( ② ), and finally we ( ③ ) what the other person is saying.</li>
-            <li>本文のタイトルとして最も適切なものを選びなさい。<br>
-              ① Are You Listening to Me?　② Why Is It Hard to Listen Well?<br>
-              ③ Is It Possible to Become a Good Speaker?　④ How Can We Improve Our Listening Skills?</li>
-          </ol>
-          <button class="qa-toggle">答え・根拠を見る</button>
-          <div class="qa-content">
-            <ol>
-              <li><strong>②</strong>（相手があなたの話にまったく興味を示さない）</li>
-              <li>解答例：<strong>話す立場から会話のスキルを伸ばすことに重点が置かれがちだから。</strong>（32字）</li>
-              <li><strong>①</strong>（話す能力を伸ばす方が難しい、とは本文で述べられていない）</li>
-              <li><strong>① listening ／ ② pay attention ／ ③ miss</strong></li>
-              <li><strong>② Why Is It Hard to Listen Well?</strong></li>
-            </ol>
-          </div>
-        </div>
-        <h3>🔥 先生予告の「<code>it</code>・<code>that</code>」完全攻略</h3>
-        <div class="teacher-box">
-          <p style="margin:0 0 8px;"><strong>★最重要文（[3] 末尾）：</strong> <code><strong>It</strong>'s apparent <strong>that</strong> <strong>that</strong> leaves a whole lot of spare time for thinking, and <strong>that</strong> is where the trouble begins.</code></p>
-          <ul>
-            <li><code>It</code> ＝ <strong>形式主語</strong>（真主語は後ろの <code>that that leaves ... for thinking</code>）</li>
-            <li>1つ目の <code>that</code> ＝ <strong>接続詞</strong>（名詞節「〜ということ」）</li>
-            <li>2つ目の <code>that</code> ＝ <strong>指示代名詞</strong>（直前の内容＝「相手が100語話す間に400語を聞く能力があること」）</li>
-            <li>3つ目の <code>that</code> ＝ <strong>指示代名詞</strong>（直前の内容＝「考えるための余分な時間が大量に残ること」）</li>
-          </ul>
-          <p style="margin:10px 0 4px;"><strong>📌 Section 13 の「<code>it</code>」全6箇所</strong></p>
-          <table class="mini-table">
-            <tr><th>段落</th><th>箇所</th><th>種類</th><th>指す内容（真主語）</th></tr>
-            <tr><td>[1]</td><td>never had <strong>it</strong> from the beginning</td><td>代名詞</td><td><code>his attention</code>（相手の注意・関心）</td></tr>
-            <tr><td>[2]</td><td><strong>it</strong> actually is easier to talk than to listen</td><td>形式主語</td><td><code>to talk (than to listen)</code></td></tr>
-            <tr><td>[3]</td><td><strong>it</strong> is harder for us to listen than to talk</td><td>形式主語</td><td><code>(for us) to listen (than to talk)</code></td></tr>
-            <tr><td>[3]</td><td>the same amount of time that <strong>it</strong> takes the other person to say 100 words</td><td>形式主語</td><td><code>to say 100 words to you</code>（<code>it takes 人 時間 to V</code>）</td></tr>
-            <tr><td>[3]</td><td><strong>It</strong>'s apparent that ...</td><td>形式主語</td><td><code>that that leaves a whole lot of spare time for thinking</code></td></tr>
-            <tr><td>[4]</td><td>when <strong>it</strong> stays away ... Then <strong>it</strong> returns（2箇所）</td><td>代名詞</td><td><code>the mind of the undisciplined listener</code>（訓練されていない聞き手の意識）</td></tr>
-          </table>
-          <p style="margin:10px 0 4px;"><strong>📌 Section 13 の「<code>that</code>」全パターン分類</strong></p>
-          <ul>
-            <li><strong>① 指示代名詞</strong>：[3] <code>faster than <strong>that</strong></code>（＝<code>the speed of our speech</code>）／ <code><strong>that</strong> leaves ...</code> ／ <code>and <strong>that</strong> is where ...</code></li>
-            <li><strong>② 接続詞</strong>：[1] <code>feeling <strong>that</strong></code>（同格）, <code>feel <strong>that</strong></code>, <code>know <strong>that</strong></code> ／ [2] <code>One reason might be <strong>that</strong></code>, <code>another reason could be <strong>that</strong></code> ／ [3] <code>It's apparent <strong>that</strong></code> ／ [4] <code>What often happens is <strong>that</strong></code>, <code>find <strong>that</strong></code></li>
-            <li><strong>③ 関係代名詞</strong>：[3] <code>in the same amount of time <strong>that</strong> it takes ...</code></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 英語予想問題50選 -->
-      <section class="card" data-scope="eng" data-section="eng-quiz">
-        <div class="sec-header">
-          <div>
-            <h2 class="sec-title">🎯 定期テスト 直前予想問題 50問（語彙・文法・指示語）</h2>
-            <div class="sec-meta">空欄補充・重要表現・it / that / those 識別チェック</div>
-          </div>
-          <label class="check-label"><input type="checkbox" class="eng-check" data-id="eng-quiz"> 演習完了</label>
+          <label class="check-label"><input type="checkbox" class="done-check" data-id="quiz"> 演習完了</label>
         </div>
 
-        <div class="quiz-item"><div class="quiz-q">1. (Sec.9) Birds that are healthy have larger spleens than (　　) which keep getting sick.</div><div class="quiz-choices">ア that　イ those　ウ ones　エ it</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ those</strong>（比較対象の複数名詞 <code>Birds</code> を受ける代名詞）</div></div>
-        <div class="quiz-item"><div class="quiz-q">2. (Sec.9) This was true (　　) 16 out of the 18 species they studied.</div><div class="quiz-choices">ア for　イ to　ウ of　エ with</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ of</strong>（<code>be true of ～</code>＝「〜に当てはまる」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">3. (Sec.10) Compared (　　) their original scores, those who slept less had worse scores.</div><div class="quiz-choices">ア to / with　イ for　ウ by　エ about</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ア to / with</strong>（<code>compared with [to] ～</code>＝「〜と比べて」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">4. (Sec.10) Children may miss (　　) on learning and chances to be creative.</div><div class="quiz-choices">ア up　イ off　ウ out　エ away</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ out</strong>（<code>miss out on ～</code>＝「〜を逃す」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">5. (Sec.10) Sleep is just as important (　　) diet and exercise.</div><div class="quiz-choices">ア than　イ as　ウ to　エ like</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ as</strong>（<code>just as A as B</code>＝「Bと同じくらいAだ」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">6. (Sec.11) She fought (　　) equality for women in sports, as (　　) as professionalism.</div><div class="quiz-choices">（2語それぞれ適切な語を入れよ）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：for ／ well</strong>（<code>fight for ～</code>／<code>A as well as B</code>）</div></div>
-        <div class="quiz-item"><div class="quiz-q">7. (Sec.11) She said it kept tennis (　　) becoming professional.</div><div class="quiz-choices">ア to　イ for　ウ from　エ of</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ from</strong>（<code>keep A from ～ing</code>＝「Aが〜するのを妨げる」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">8. (Sec.12) Since then I have made (　　) a point not just to learn the language, but the customs as well.</div><div class="quiz-choices">ア that　イ this　ウ it　エ so</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ it</strong>（<code>make it a point to do</code>＝「〜することを心がける」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">9. (Sec.12) Once you start travelling, you become so keen (　　) learning about the world.</div><div class="quiz-choices">ア in　イ on　ウ at　エ for</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ on</strong>（<code>be keen on ～ing</code>＝「〜することに夢中になる」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">10. (Sec.13) Then it returns, (　　) (　　) find that part of what he said has been missed.</div><div class="quiz-choices">（「結局〜だと気づく」2語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：only to</strong>（結果を表す不定詞 <code>only to V</code>）</div></div>
-        <div class="quiz-item"><div class="quiz-q">11. (Sec.9) The spleens of birds killed by cats were much smaller than <u>those</u> killed in accidents. の下線部が指すものを選べ。</div><div class="quiz-choices">ア the birds　イ the cats　ウ the spleens　エ the accidents</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ the spleens</strong>（比較しているのは「脾臓の大きさ」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">12. (Sec.11) They proved that women's tennis (　　) attract fans.（「本当にファンを惹きつけた」と強調）</div><div class="quiz-choices">ア was　イ had　ウ did　エ does</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ did</strong>（過去形の動詞の強調 <code>did ＋ 原形</code>）</div></div>
-        <div class="quiz-item"><div class="quiz-q">13. (Sec.13) ... our thinking processes occur at least four times faster than <u>that</u>. の下線部が指す内容を英語5語で抜き出せ。</div><div class="quiz-choices">（第3段落から）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：<code>the speed of our speech</code></strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">14. (Sec.13) <u>It</u>'s apparent <u>that</u> <u>that</u> leaves a whole lot of spare time... の3つの下線部の役割を順に答えよ。</div><div class="quiz-choices">（形式主語 / 接続詞 / 指示代名詞）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：It＝形式主語 ／ 1つ目の that＝接続詞 ／ 2つ目の that＝指示代名詞</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">15. (Sec.13) ... until one time when <u>it</u> stays away a little bit too long. の下線部が指す内容を日本語で答えよ。</div><div class="quiz-choices">（第4段落から）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：訓練されていない聞き手の意識（心）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">16. (Sec.9) ... could find out (　　) the birds killed by cats were healthy or sick.</div><div class="quiz-choices">（「〜かどうか」1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：if（または whether）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">17. (Sec.9) The spleens of birds killed in accidents were three (　　) larger than the spleens of birds killed by cats.</div><div class="quiz-choices">（「3倍大きい」1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：times</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">18. (Sec.10) Gruber chose to study the children in their homes (　　) (　　) inside a laboratory.</div><div class="quiz-choices">（「〜の代わりに」2語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：instead of</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">19. (Sec.10) Sleep is just as important as diet and exercise in keeping the minds and bodies of children (　　).</div><div class="quiz-choices">ア health　イ healthy　ウ healthily　エ healthier</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ healthy</strong>（<code>keep O C</code> の C は形容詞）</div></div>
-        <div class="quiz-item"><div class="quiz-q">20. (Sec.11) She fought against elitism in tennis and she fought (　　) equality for women in sports.</div><div class="quiz-choices">ア to　イ for　ウ with　エ at</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ for</strong>（<code>fight for ～</code>＝「〜を求めて戦う」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">21. (Sec.11) The prizes for the winners of men's tennis tournaments were as much as twelve times higher than <u>those</u> of women's tournaments. の下線部が指すものを英語2語で抜き出せ。</div><div class="quiz-choices">（同じ文から）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：<code>the prizes</code></strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">22. (Sec.12) It was simple advice, meant to show I was acknowledging their culture, and it (　　) out to be very valuable.</div><div class="quiz-choices">ア came　イ went　ウ turned　エ found</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ turned</strong>（<code>turn out to be ～</code>＝「〜だと分かる」）</div></div>
-        <div class="quiz-item"><div class="quiz-q">23. (Sec.12) ... helped me see places from a local's perspective and made me (　　) another way of seeing that culture.</div><div class="quiz-choices">ア appreciate　イ to appreciate　ウ appreciating　エ appreciated</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ア appreciate</strong>（使役動詞 <code>make O 原形</code>）</div></div>
-        <div class="quiz-item"><div class="quiz-q">24. (Sec.12) Once you start travelling, you become (　　) keen on learning about the world and its diversity (　　) you are often not able to stop.</div><div class="quiz-choices">（「とても〜なので…」各1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：so ／ that</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">25. (Sec.13) ... we generally place more emphasis on developing the skills of conversation from the talking point of view than we (　　) from the listening point of view.</div><div class="quiz-choices">ア are　イ have　ウ do　エ can</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ do</strong>（<code>place ...</code> を受ける代動詞）</div></div>
-        <div class="quiz-item"><div class="quiz-q">26. (Sec.9) People have long (　　) that animals hunting for prey always catch the ones that are young, old or sick.</div><div class="quiz-choices">（believe を適切な形に）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：believed</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">27. (Sec.9) ... because it would be difficult (　　) those creatures to escape the predator.</div><div class="quiz-choices">ア to　イ of　ウ for　エ with</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ for</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">28. (Sec.9) They made a study of one part of the birds' bodies (　　) was an indication of the quality of its health.</div><div class="quiz-choices">ア what　イ which　ウ who　エ where</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ which</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">29. (Sec.9) The spleen greatly helps (　　) strengthening the birds' immune system.</div><div class="quiz-choices">ア for　イ in　ウ on　エ at</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ in</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">30. (Sec.9) ... older birds are able to take (　　) of themselves.</div><div class="quiz-choices">（1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：care</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">31. (Sec.10) ... children who do not get enough sleep have (　　) control over their emotions.</div><div class="quiz-choices">ア fewer　イ less　ウ more　エ lower</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ less</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">32. (Sec.10) The aim was to see (　　) small changes in the amount of sleep could affect a child's behavior.</div><div class="quiz-choices">（1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：if（または whether）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">33. (Sec.10) ... those who slept one hour less had (　　) behavior scores than those who were allowed to sleep an hour more.</div><div class="quiz-choices">（bad を適切な形に）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：worse</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">34. (Sec.10) One more movie ... can change (　　) (　　) children focus and work with their teachers.</div><div class="quiz-choices">（2語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：the way</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">35. (Sec.10) If less sleep (　　) to a drop in attention in class, children may miss out on learning.</div><div class="quiz-choices">ア leads　イ brings　ウ makes　エ takes</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ア leads</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">36. (Sec.11) When she entered tennis tournaments in 1955, she (　　) into some unkind treatment.</div><div class="quiz-choices">ア came　イ ran　ウ went　エ fell</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ ran</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">37. (Sec.11) ... she fought for equality for women in sports, as (　　) as professionalism in tennis.</div><div class="quiz-choices">（1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：well</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">38. (Sec.11) That was fine for (　　) who were rich, but very hard on everybody else.</div><div class="quiz-choices">ア them　イ they　ウ those　エ ones</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ those</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">39. (Sec.11) They (　　) a chance and formed their own tennis tour.</div><div class="quiz-choices">ア made　イ took　ウ had　エ gave</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ took</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">40. (Sec.11) Crowds cheered the women (　　).</div><div class="quiz-choices">ア up　イ on　ウ out　エ for</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ on</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">41. (Sec.12) A former roommate had moved to Paris and offered to (　　) me stay at her place.</div><div class="quiz-choices">ア get　イ allow　ウ let　エ want</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ let</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">42. (Sec.12) "When you enter a shop, be sure to (　　) the staff," she advised on the first day.</div><div class="quiz-choices">（1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：greet</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">43. (Sec.12) ... I would not (　　) of packing shorts or white socks for a trip to Paris.</div><div class="quiz-choices">ア think　イ dream　ウ hope　エ wish</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：イ dream</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">44. (Sec.12) ... observing the culture of a destination has helped me (　　) places from a local's perspective.</div><div class="quiz-choices">（see を適切な形に）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：see（または to see）</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">45. (Sec.12) Someone once told me to travel as much as possible while I was young so (　　) I would not want to when I got older.</div><div class="quiz-choices">（1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：that</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">46. (Sec.13) ... you were probably (　　) to ask, "Are you listening to me?"</div><div class="quiz-choices">（1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：reluctant</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">47. (Sec.13) ... we generally place more (　　) on developing the skills of conversation ...</div><div class="quiz-choices">（1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：emphasis</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">48. (Sec.13) The speed of our speech is about 125 words a minute, but our thinking processes occur at least four (　　) faster than that.</div><div class="quiz-choices">（1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：times</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">49. (Sec.13) In other words, in the same amount of time that it (　　) the other person to say 100 words to you, you have the capacity to listen to 400.</div><div class="quiz-choices">ア spends　イ costs　ウ takes　エ uses</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ takes</strong></div></div>
-        <div class="quiz-item"><div class="quiz-q">50. (Sec.13) It's apparent that that leaves a whole lot of spare time for thinking, and that is (　　) the trouble begins.</div><div class="quiz-choices">ア what　イ which　ウ where　エ why</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：ウ where</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">1. (L11) 「間もなく開催される、今度の」という意味の形容詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：upcoming</strong>（opposite: current「現在の」）</div></div>
+        <div class="quiz-item"><div class="quiz-q">2. (L11) 「常設の、永久の」という意味の形容詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：permanent</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">3. (L11) 「入場料」を意味する名詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：admission</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">4. (L11) Children under 12 (　　) by an adult are free.（「同伴された」1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：accompanied</strong>（過去分詞の後置修飾）</div></div>
+        <div class="quiz-item"><div class="quiz-q">5. (L11) Photography is (　　) in the current exhibition.（「許可されている」1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：permitted</strong>（be permitted＝許されている）</div></div>
+        <div class="quiz-item"><div class="quiz-q">6. (L11) 美術館で全員が入場無料になるのは毎月いつ？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：毎月第1日曜日（the first Sunday of every month）</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">7. (L11) 浮世絵（ukiyoe）が展示されているのは何階の何セクション？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：2階（2nd Floor）Section 2（Arts of Asia and the Americas）</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">8. (L18) 「〜から抜け出す」を表す3語の熟語は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：get out of</strong>（例：get out of poverty）</div></div>
+        <div class="quiz-item"><div class="quiz-q">9. (L18) 「無料で」を表す3語の熟語（2通り）は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：free of charge ／ for free</strong>（どちらも本文に登場）</div></div>
+        <div class="quiz-item"><div class="quiz-q">10. (L18) 「田舎の、農村の」を意味する形容詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：rural</strong>（例：rural Africa）</div></div>
+        <div class="quiz-item"><div class="quiz-q">11. (L18) 「成長して（服や靴が）合わなくなる」を表す3語の熟語は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：grow out of</strong>（children quickly grow out of their shoes）</div></div>
+        <div class="quiz-item"><div class="quiz-q">12. (L18) There are several reasons (　　) children do not attend school.（関係副詞1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：why</strong>（先行詞 reasons を修飾）</div></div>
+        <div class="quiz-item"><div class="quiz-q">13. (L18) ... (　　) though it is free.（「〜にもかかわらず」1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：even</strong>（even though＝たとえ〜でも）</div></div>
+        <div class="quiz-item"><div class="quiz-q">14. (L18) their families are (　　) poor (　　) keep buying bigger ones.（「〜すぎて…できない」各1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：too ／ to</strong>（too 〜 to V 構文）</div></div>
+        <div class="quiz-item"><div class="quiz-q">15. (L18) 14番の文の <u>ones</u> が指す名詞を英語1語で答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：shoes</strong>（bigger shoes の言い換え）</div></div>
+        <div class="quiz-item"><div class="quiz-q">16. (L18) A lack of good shoes could (　　) children (　　) the chance to learn.（「AからBを奪う」各1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：rob ／ of</strong>（rob A of B＝AからBを奪う）</div></div>
+        <div class="quiz-item"><div class="quiz-q">17. (L18) 「寄生虫」を意味する英語の名詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：parasite</strong>（複数形 parasites）</div></div>
+        <div class="quiz-item"><div class="quiz-q">18. (L18) 「調節可能な」を意味する形容詞は？また動詞形は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：adjustable ／ 動詞：adjust</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">19. (L18) リーが作った靴の材料2つは？また何年以上履ける？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：丈夫な革（strong leather）とゴム（rubber） ／ 少なくとも5年（at least five years）</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">20. (L18) 「複雑な」を意味する形容詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：complex</strong>（complex problems）</div></div>
+        <div class="quiz-item"><div class="quiz-q">21. (L22) 本文中で banknote と同じ意味で使われている4文字の単語は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：bill</strong>（紙幣）</div></div>
+        <div class="quiz-item"><div class="quiz-q">22. (L22) 「実質的に、事実上」を意味する副詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：virtually</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">23. (L22) 「（法律・制度などを）廃止する」を意味する動詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：abolish</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">24. (L22) (　　) the daughter of slaves, Harriet was also a slave.（分詞構文：「奴隷の娘だったので」1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：Being</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">25. (L22) Many were (　　) to work under harsh conditions.（「〜することを強制された」1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：forced</strong>（be forced to V）</div></div>
+        <div class="quiz-item"><div class="quiz-q">26. (L22) In the North, slavery had virtually (　　) abolished.（過去完了受動態・1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：been</strong>（had been + 過去分詞）</div></div>
+        <div class="quiz-item"><div class="quiz-q">27. (L22) If (　　), they would be taken back to their owners.（「捕まったら」1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：caught</strong>（If they were caught の省略）</div></div>
+        <div class="quiz-item"><div class="quiz-q">28. (L22) she succeeded (　　) reaching Philadelphia.（「〜することに成功した」前置詞1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：in</strong>（succeed in ～ing）</div></div>
+        <div class="quiz-item"><div class="quiz-q">29. (L22) 「生まれて初めて」を表す4語の表現は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：for the first time</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">30. (L22) It included white people (　　) to slavery.（「〜に反対している」1語）</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：opposed</strong>（opposed to ～）</div></div>
+        <div class="quiz-item"><div class="quiz-q">31. (L22) 地下鉄道の比喩で、「車掌」「乗客」「駅長」はそれぞれ誰のこと？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：車掌＝案内人（協力者）／ 乗客＝逃亡奴隷 ／ 駅長＝隠れ家を提供する人</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">32. (L22) 「〜を心配する」を表す2語の動詞表現は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：worry about</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">33. (L22) 「変装」を意味する名詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：disguise</strong>（a master of disguise＝変装の達人）</div></div>
+        <div class="quiz-item"><div class="quiz-q">34. (L22) 「激化する、強まる」を意味する動詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：intensify</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">35. (L22) 「（戦争や火事などが）勃発する、急に始まる」を表す2語の熟語は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：break out</strong>（本文では過去形 broke out）</div></div>
+        <div class="quiz-item"><div class="quiz-q">36. (L22) 南北戦争中、ハリエットはどんな仕事で北軍を支援した？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：料理人（cook）と看護師（nurse）</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">37. (L22) 1863年にリンカーン大統領が出した宣言（日本語と英語）は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：奴隷解放宣言（the Emancipation Proclamation）</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">38. (L22) 「虐げられた、抑圧された」を意味する形容詞（過去分詞）は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：oppressed</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">39. (L22) ハリエットが40歳頃までに南部へ助けに行った回数は約何回？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：約20回（almost 20 trips）</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">40. (L22) ハリエットは1913年に亡くなるまで、誰の権利のために戦い続けた？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：虐げられた黒人と女性（oppressed black people and women）</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">41. (L18) ケニアの農村部での就学率は約何％と本文に書かれているか？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：約20％（around 20 percent）</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">42. (L18) 子どもが学校へ行けない2つの大きな理由を日本語で簡潔に答えよ。</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：①家族を助けるため家にいなければならないこと、②学校が少なく公共交通機関も乏しいため通学が大変なこと。</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">43. (L22) 1849年にハリエットが逃亡を決意した直接のきっかけは？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：彼女の所有者が亡くなり、新しい白人の所有者に売られる恐れがあったから。</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">44. (L22) 「財産、所有物」を意味する英語の名詞は？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：property</strong></div></div>
+        <div class="quiz-item"><div class="quiz-q">45. (L11) 木曜日に68歳・39歳・17歳(学生)・11歳の4人で美術館に行くと合計いくら？</div><button class="qa-toggle">答えを見る</button><div class="quiz-ans"><strong>正解：$54（17 + 25 + 12 + 0）</strong></div></div>
       </section>
     </main>
   </section>
 
   <script>
-    const BIO_KEY = 'portal_bio_progress_v1';
-    const ENG_KEY = 'portal_eng_progress_v1';
+    const KEY = 'eng_comm_term2_v1';
 
-    function openSubject(subj) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(subj === 'bio' ? 'bio-screen' : 'eng-screen').classList.add('active');
+    function openTab(target) {
+      document.getElementById('home-screen').classList.remove('active');
+      document.getElementById('main-screen').classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.target === target);
+      });
+      document.querySelectorAll('.card').forEach(c => {
+        c.classList.toggle('hidden', !(target === 'all' || c.dataset.section === target));
+      });
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function goHome() {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('main-screen').classList.remove('active');
       document.getElementById('home-screen').classList.add('active');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // タブ切替（生物・英語独立）
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const scope = btn.dataset.scope;
-        const target = btn.dataset.target;
-        document.querySelectorAll(`.tab-btn[data-scope="${scope}"]`).forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll(`.card[data-scope="${scope}"]`).forEach(card => {
-          card.classList.toggle('hidden', !(target === 'all' || card.dataset.section === target));
-        });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      btn.addEventListener('click', () => openTab(btn.dataset.target));
     });
 
-    // 個別答えトグル
     document.querySelectorAll('.qa-toggle').forEach(btn => {
       btn.addEventListener('click', () => {
         const panel = btn.nextElementSibling;
@@ -1565,72 +794,48 @@
       });
     });
 
-    // 生物：重要語句隠し & 答え一括
-    let bioKwHidden = false;
-    document.getElementById('bio-toggle-kw').addEventListener('click', e => {
-      bioKwHidden = !bioKwHidden;
-      document.body.classList.toggle('hide-kw', bioKwHidden);
-      e.target.textContent = bioKwHidden ? '重要語句を表示' : '重要語句を隠す';
+    let jaHidden = false;
+    document.getElementById('toggle-ja').addEventListener('click', e => {
+      jaHidden = !jaHidden;
+      document.body.classList.toggle('hide-ja', jaHidden);
+      e.target.textContent = jaHidden ? '日本語訳を表示' : '日本語訳を隠す';
     });
 
-    let bioAllOpen = false;
-    document.getElementById('bio-toggle-all').addEventListener('click', e => {
-      bioAllOpen = !bioAllOpen;
-      const root = document.getElementById('bio-screen');
-      root.querySelectorAll('.quiz-ans').forEach(el => el.classList.toggle('open', bioAllOpen));
-      root.querySelectorAll('.qa-toggle').forEach(b => b.textContent = bioAllOpen ? '答えを隠す' : '答えを見る');
-      e.target.textContent = bioAllOpen ? '答えをすべて隠す' : '答えをすべて開く';
-    });
-
-    // 英語：日本語訳隠し & 答え一括
-    let engJaHidden = false;
-    document.getElementById('eng-toggle-ja').addEventListener('click', e => {
-      engJaHidden = !engJaHidden;
-      document.body.classList.toggle('hide-ja', engJaHidden);
-      e.target.textContent = engJaHidden ? '日本語訳を表示' : '日本語訳を隠す';
-    });
-
-    let engAllOpen = false;
-    document.getElementById('eng-toggle-all').addEventListener('click', e => {
-      engAllOpen = !engAllOpen;
-      const root = document.getElementById('eng-screen');
-      root.querySelectorAll('.qa-content, .quiz-ans').forEach(el => el.classList.toggle('open', engAllOpen));
-      root.querySelectorAll('.qa-toggle').forEach(b => {
+    let allOpen = false;
+    document.getElementById('toggle-all').addEventListener('click', e => {
+      allOpen = !allOpen;
+      document.querySelectorAll('.qa-content, .quiz-ans').forEach(el => el.classList.toggle('open', allOpen));
+      document.querySelectorAll('.qa-toggle').forEach(b => {
         if (b.closest('.quiz-item')) {
-          b.textContent = engAllOpen ? '答えを隠す' : '答えを見る';
+          b.textContent = allOpen ? '答えを隠す' : '答えを見る';
         } else {
-          b.textContent = engAllOpen ? '答え・根拠を隠す' : '答え・根拠を見る';
+          b.textContent = allOpen ? '答え・根拠を隠す' : '答え・根拠を見る';
         }
       });
-      e.target.textContent = engAllOpen ? '答えをすべて隠す' : '答えをすべて開く';
+      e.target.textContent = allOpen ? '答えをすべて隠す' : '答えをすべて開く';
     });
 
-    // 進捗保存＆ホーム連動
-    function setupProgress(cls, key, badgeIds) {
-      const checks = document.querySelectorAll(`.${cls}`);
-      const update = () => {
-        const done = [...checks].filter(c => c.checked).length;
-        badgeIds.forEach(id => {
-          document.getElementById(id).textContent = `確認済み ${done} / ${checks.length}`;
-        });
-      };
-      try {
-        const saved = JSON.parse(localStorage.getItem(key) || '{}');
-        checks.forEach(c => { if (saved[c.dataset.id]) c.checked = true; });
-      } catch (_) {}
-      update();
-      checks.forEach(c => {
-        c.addEventListener('change', () => {
-          const st = {};
-          checks.forEach(item => { st[item.dataset.id] = item.checked; });
-          try { localStorage.setItem(key, JSON.stringify(st)); } catch (_) {}
-          update();
-        });
-      });
+    const checks = document.querySelectorAll('.done-check');
+    function updateBadges() {
+      const done = [...checks].filter(c => c.checked).length;
+      const txt = `確認済み ${done} / ${checks.length}`;
+      document.getElementById('progress-badge').textContent = txt;
+      document.getElementById('home-badge').textContent = txt;
     }
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      checks.forEach(c => { if (saved[c.dataset.id]) c.checked = true; });
+    } catch (_) {}
+    updateBadges();
 
-    setupProgress('bio-check', BIO_KEY, ['bio-progress-badge', 'home-bio-badge']);
-    setupProgress('eng-check', ENG_KEY, ['eng-progress-badge', 'home-eng-badge']);
+    checks.forEach(c => {
+      c.addEventListener('change', () => {
+        const st = {};
+        checks.forEach(i => { st[i.dataset.id] = i.checked; });
+        try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {}
+        updateBadges();
+      });
+    });
   </script>
 </body>
 </html>
