@@ -322,6 +322,61 @@
       color: #bae6fd;
     }
     h3 { font-size: 1rem; margin: 18px 0 8px; color: #f1f5f9; }
+
+    .sub-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .sub-card h4 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.91rem;
+    }
+
+    .q-list li {
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+
+    .q-choices {
+      color: var(--muted);
+      font-size: 0.87rem;
+      margin-top: 3px;
+    }
+
+    .sum-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      margin-bottom: 10px;
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 48px;
+      padding: 0 6px;
+      margin: 0 2px;
+      border-bottom: 1.5px solid var(--amber);
+      color: var(--amber);
+      font-weight: 700;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -480,24 +535,64 @@
           </div>
         </div>
 
-        <h3>✅ 教科書 Comprehension（問1〜6）＆ ワークブック p.23 答え</h3>
-        <div class="qa-box">
-          <button class="qa-toggle">答え・根拠を見る</button>
+        <h3>🏫 教科書 Comprehension（木曜 午後3時来館の4人）</h3>
+        <div class="sub-card">
+          <h4>👥 来館者プロフィール</h4>
+          <p style="margin:0 0 10px; font-size:0.89rem; color:#cbd5e1;">
+            ・<strong>Grandfather, Alfred (68歳)</strong>：写真を撮るのが好きで、いつもデジカメを持ち歩いている<br>
+            ・<strong>Mother, Dorothy (39歳)</strong>：アジアの家具が好きで、最近日本の絵画に興味を持った<br>
+            ・<strong>Laura (17歳)</strong>：美術学校で彫刻（sculpture）を学んでいる学生<br>
+            ・<strong>Brother, Tony (11歳)</strong>：楽器が大好きで、ピアノを習っている
+          </p>
+          <ol class="q-list">
+            <li>What is the total cost of admission for the four people?</li>
+            <li>How long can they stay until closing time?</li>
+            <li>Which of the following exhibitions has not yet opened?
+              <div class="q-choices">a. Who was Shakespeare? ／ b. Twenty Eyes in the 20th Century—Between the Wars ／ c. Greek and Roman Art ／ d. Musical Instruments</div>
+            </li>
+            <li>Which exhibition do you think each of the four people will be especially interested in?（a. Alfred / b. Dorothy / c. Laura / d. Tony）</li>
+            <li>On which floor can Alfred take pictures?</li>
+            <li>They plan to visit again on some other day. Which day costs the least?</li>
+          </ol>
+          <button class="qa-toggle">教科書の答えを見る</button>
           <div class="qa-content">
-            <strong>【教科書 Comprehension（木曜 15:00 来館）】</strong>
             <ol>
-              <li>合計入場料：<code>$17 (68歳) + $25 (39歳) + $12 (17歳学生) + $0 (11歳)</code> ＝ <strong>$54</strong></li>
-              <li>閉館まで：木曜は5:00 p.m.閉館なので、3:00 p.m.から <strong>2 hours</strong></li>
-              <li>まだ始まっていない展示：<strong>a. Who was Shakespeare?</strong>（10/24〜12/27）</li>
-              <li>それぞれの興味：a. Alfred → <strong>Current Exhibition (Twenty Eyes...)</strong>（写真好き）／ b. Dorothy → <strong>Section 2</strong>（アジア・日本画）／ c. Laura → <strong>Section 1</strong>（彫刻）／ d. Tony → <strong>Section 4</strong>（楽器・ピアノ）</li>
-              <li>Alfredが写真を撮れる階：<strong>1st Floor</strong>（Current Exhibition）</li>
-              <li>一番安く済む日：<strong>The first Sunday of every month</strong>（毎月第1日曜日＝全員無料）</li>
+              <li><code>$17 (68歳) + $25 (39歳) + $12 (17歳学生) + $0 (11歳)</code> ＝ <strong>$54</strong></li>
+              <li>木曜は 5:00 p.m. 閉館なので、3:00 p.m. から <strong>2 hours</strong>（2時間）</li>
+              <li><strong>a. Who was Shakespeare?</strong>（10/24〜12/27）</li>
+              <li>a. Alfred → <strong>Current Exhibition (Twenty Eyes...)</strong>（写真）／ b. Dorothy → <strong>Section 2</strong>（アジア・日本画）／ c. Laura → <strong>Section 1</strong>（彫刻）／ d. Tony → <strong>Section 4</strong>（楽器・ピアノ）</li>
+              <li><strong>1st Floor</strong>（Current Exhibition）</li>
+              <li><strong>The first Sunday of every month</strong>（毎月第1日曜日＝全員無料）</li>
             </ol>
-            <hr style="border-color:var(--border); margin:10px 0;">
-            <strong>【ワークブック p.23】</strong>
+          </div>
+        </div>
+
+        <h3>📓 ワークブック p.23</h3>
+        <div class="sub-card">
+          <h4>B 1. Fill in the blanks.</h4>
+          <ol class="q-list">
+            <li>What can we see on the 1st floor now?<br>— We can see the <span class="blank">(　　)</span> exhibition called <i>Twenty Eyes in the 20th Century—Between the Wars</i>.</li>
+            <li>Where can we see handicrafts from China?<br>— We can see them on the <span class="blank">(　　)</span> floor.</li>
+            <li>What time does the museum open on Wednesdays?<br>— It opens at <span class="blank">(　　)</span> a.m.</li>
+          </ol>
+          <h4>B 2. Make a summary of this lesson.</h4>
+          <div class="sum-box">
+            <strong>企画展［現在の展示］</strong> <span class="blank">ア</span>階<br>
+            ■〈20世紀の20の眼―2つの世界大戦の間で〉<br>
+            ■［<span class="blank">イ</span> 次回の ／ 前回の］展示―〈シェイクスピアとはだれだったのか？〉<br>
+            <strong>［<span class="blank">ウ</span> 常設 ／ 企画］展</strong><br>
+            ・セクション1（2階）：<span class="blank">エ</span>・ローマ芸術<br>
+            ・セクション2（2階）：<span class="blank">オ</span>とアメリカの芸術<br>
+            ・セクション3（<span class="blank">カ</span>階）：ヨーロッパの<span class="blank">キ</span><br>
+            ・セクション4（3階）：<span class="blank">ク</span><br>
+            〈入場料〉毎月第1日曜日は全員［<span class="blank">ケ</span> 半額 ／ 無料］。<br>
+            〈写真撮影について〉<span class="blank">コ</span>展では可能。ただし、フラッシュその他の<span class="blank">サ</span>の使用は不可。<span class="blank">シ</span>展での撮影は禁止。
+          </div>
+          <button class="qa-toggle">ワークブックの答えを見る</button>
+          <div class="qa-content">
             <ul>
-              <li>B 1. (1) <code>current</code> ／ (2) <code>2nd</code> ／ (3) <code>10</code></li>
-              <li>B 2. Summary：ア <code>1</code> ／ イ <code>次回の</code> ／ ウ <code>常設</code> ／ エ <code>ギリシャ</code> ／ オ <code>アジア</code> ／ カ <code>3</code> ／ キ <code>絵画</code> ／ ク <code>楽器</code> ／ ケ <code>無料</code> ／ コ <code>企画</code> ／ サ <code>照明</code> ／ シ <code>常設</code></li>
+              <li><strong>B 1.</strong> (1) <code>current</code> ／ (2) <code>2nd</code>（または <code>second</code>） ／ (3) <code>10</code></li>
+              <li><strong>B 2.</strong> ア <code>1</code> ／ イ <code>次回の</code> ／ ウ <code>常設</code> ／ エ <code>ギリシャ</code> ／ オ <code>アジア</code> ／ カ <code>3</code> ／ キ <code>絵画</code> ／ ク <code>楽器</code> ／ ケ <code>無料</code> ／ コ <code>企画</code> ／ サ <code>照明</code> ／ シ <code>常設</code></li>
             </ul>
           </div>
         </div>
@@ -569,26 +664,81 @@
           </div>
         </div>
 
-        <h3>✅ 教科書＆ワークブック（p.43・45）答え</h3>
-        <div class="qa-box">
-          <button class="qa-toggle">答え・根拠を見る</button>
+        <h3>🏫 教科書 Structure &amp; Comprehension</h3>
+        <div class="sub-card">
+          <h4>Structure of the Text</h4>
+          <p style="margin:0 0 10px; font-size:0.9rem;">Introduction [1] → Body 1 [2][3][4] <span class="blank">(　)</span> → Body 2 [5][6] <span class="blank">(　)</span> → Conclusion [7]<br>
+          <span style="color:var(--muted); font-size:0.86rem;">① shoe makers ／ ② situation in Africa ／ ③ Lee's shoes ／ ④ economy in Kenya</span></p>
+
+          <h4>A. Fill in the blanks.</h4>
+          <div class="sum-box">
+            <strong>[2・3・4]</strong> In some areas of <span class="blank">①</span>, there are many children who cannot go to school. Parents often want their children to help their families. Children have to <span class="blank">②</span> a long way to school, and their <span class="blank">③</span> can be easily damaged by <span class="blank">④</span> roads and rough trails.<br>
+            <strong>[5・6]</strong> In Kenya, Lee was shocked to see children who <span class="blank">⑤</span> ill-fitting shoes. To protect their health and give them the chance to <span class="blank">⑥</span> at school, Lee hit upon the idea of <span class="blank">⑦(　)(　)</span> that could be <span class="blank">⑧</span> as children grow.<br>
+            ◎ They are made of strong <span class="blank">⑨</span> and rubber. ◎ The top, sides and the heel are <span class="blank">⑩</span>. Lee made up his mind to give the shoes to children <span class="blank">⑪(　)(　)</span>.<br>
+            <strong>[7]</strong> Lee's <span class="blank">⑫</span> idea helped to raise the school attendance rate. Many <span class="blank">⑫</span> ideas like Lee's can <span class="blank">⑬</span> complex problems.
+          </div>
+
+          <h4>B. Answer the following questions.</h4>
+          <ol class="q-list">
+            <li>How did many countries in Africa help poor children go to school?</li>
+            <li>Why do many children in rural Africa have a long walk to school?</li>
+            <li>What might happen if children are always using shoes with holes in the bottoms?</li>
+            <li>How long could Lee's shoes be used?</li>
+          </ol>
+          <button class="qa-toggle">教科書の答えを見る</button>
           <div class="qa-content">
-            <strong>【教科書 Structure & Comprehension】</strong>
             <ul>
-              <li>Structure：Body 1 ＝ <strong>② situation in Africa</strong> ／ Body 2 ＝ <strong>③ Lee's shoes</strong></li>
-              <li>A (Fill in the blanks)：① <code>Africa</code>（または <code>rural Africa</code>） ② <code>walk</code> ③ <code>shoes</code> ④ <code>unpaved</code> ⑤ <code>wore</code> ⑥ <code>learn</code> ⑦ <code>tough shoes</code> ⑧ <code>adjusted</code> ⑨ <code>leather</code> ⑩ <code>adjustable</code> ⑪ <code>for free</code> ⑫ <code>simple</code> ⑬ <code>solve</code></li>
-              <li>B 1. By offering primary education free of charge.</li>
-              <li>B 2. Because there are few schools and poor public transportation.</li>
-              <li>B 3. They might pick up parasites from the ground (and cannot walk far).</li>
-              <li>B 4. For at least five years.</li>
+              <li><strong>Structure</strong>：Body 1 ＝ <strong>② situation in Africa</strong> ／ Body 2 ＝ <strong>③ Lee's shoes</strong></li>
+              <li><strong>A</strong>：① <code>Africa</code>（<code>rural Africa</code>） ② <code>walk</code> ③ <code>shoes</code> ④ <code>unpaved</code> ⑤ <code>wore</code> ⑥ <code>learn</code> ⑦ <code>tough shoes</code> ⑧ <code>adjusted</code> ⑨ <code>leather</code> ⑩ <code>adjustable</code> ⑪ <code>for free</code> ⑫ <code>simple</code> ⑬ <code>solve</code></li>
+              <li><strong>B 1.</strong> By offering primary education free of charge.</li>
+              <li><strong>B 2.</strong> Because there are few schools and poor public transportation.</li>
+              <li><strong>B 3.</strong> They might pick up parasites from the ground (and cannot walk far).</li>
+              <li><strong>B 4.</strong> For at least five years.</li>
             </ul>
-            <hr style="border-color:var(--border); margin:10px 0;">
-            <strong>【ワークブック p.43・45】</strong>
+          </div>
+        </div>
+
+        <h3>📓 ワークブック p.43・45</h3>
+        <div class="sub-card">
+          <h4>p.43（[1]〜[4]） B 1. Choose the correct answer.</h4>
+          <ol class="q-list">
+            <li>What is the school attendance rate in some rural areas in Africa?
+              <div class="q-choices">① Around 20 percent ／ ② 63 percent ／ ③ 75 percent</div>
+            </li>
+            <li>Why is getting to school difficult for children in rural Africa?
+              <div class="q-choices">① Because education is expensive. ／ ② Because there are not enough teachers. ／ ③ Because public transportation is poor.</div>
+            </li>
+          </ol>
+          <h4>p.43 B 2. Make a summary of this part.</h4>
+          <div class="sum-box">
+            <strong>[1]</strong> アフリカの多くの国で <span class="blank">ア</span> が無償で提供され始めた。<br>
+            <strong>[2]</strong> ケニアでは［<span class="blank">イ</span> 就学率 ／ 電化率］が上昇した。しかし、<span class="blank">ウ</span> 地帯ではまだ低い水準にとどまっている。<br>
+            <strong>[3]</strong> 理由①：多くの子どもたちは家族を助けるために <span class="blank">エ</span>。／ 理由②：学校が少なく、公共の <span class="blank">オ</span> が <span class="blank">カ</span> ので、長距離を歩かなければならない。<br>
+            <strong>[4]</strong> 子どもたちは足に合った <span class="blank">キ</span> な靴を持っていない。理由①：<span class="blank">ク</span> や <span class="blank">ケ</span> によって、靴はすぐにだめになる。理由②：子どもたちはすぐに成長して <span class="blank">コ</span> が、大きい靴を買う経済的余裕がない。→ 国際的な <span class="blank">サ</span> は靴を <span class="blank">シ</span> しているが、十分ではない。
+          </div>
+
+          <h4>p.45（[5]〜[7]） B 1. Choose the correct answer.</h4>
+          <ol class="q-list">
+            <li>What idea did Lee get after he saw the children in Kenya?
+              <div class="q-choices">① The idea of building a hospital to give them a healthy life. ／ ② The idea of teaching them how to repair their shoes. ／ ③ The idea of tough shoes that could be adjusted to fit their feet.</div>
+            </li>
+            <li>What was used to make Lee's shoes?
+              <div class="q-choices">① Tough leather and rubber. ／ ② Strong recycled rubber. ／ ③ Strong cloth.</div>
+            </li>
+          </ol>
+          <h4>p.45 B 2. Make a summary of this part.</h4>
+          <div class="sum-box">
+            <strong>[5]</strong> ケントン・リーは、ケニアで子どもたちが底に <span class="blank">ア</span> の開いた、足に <span class="blank">イ</span> 靴を履いているのを見た。彼は、「そのような靴では遠くまで歩けないし、地面から <span class="blank">ウ</span> に感染するかもしれない」と考え、持ち主の成長する足に合うように <span class="blank">エ</span> できる <span class="blank">オ</span> な靴を考案した。<br>
+            <strong>[6]</strong> 〈リーが考案した靴〉材料：丈夫な <span class="blank">カ</span> ／ 特徴：［<span class="blank">キ</span> 下部 ／ 上部］は穴が5つある革帯、両サイドと <span class="blank">ク</span> が調節可能 ／ 耐久性：［<span class="blank">ケ</span> 長くて ／ 少なくとも］5年 ／ 価格：［<span class="blank">コ</span> 無料 ／ 5ドル］<br>
+            <strong>[7]</strong> この事例のように、<span class="blank">サ</span> なアイデアで <span class="blank">シ</span> な問題を解決することができる。
+          </div>
+          <button class="qa-toggle">ワークブックの答えを見る</button>
+          <div class="qa-content">
             <ul>
-              <li>p.43 B 1. (1) <strong>①</strong> ／ (2) <strong>③</strong></li>
-              <li>p.43 Summary：ア 初等教育 ／ イ 就学率 ／ ウ 農村（地方） ／ エ 家にいなければならない ／ オ 公共交通機関 ／ カ 乏しい（不十分） ／ キ 丈夫 ／ ク 未舗装の道 ／ ケ 荒れた小道 ／ コ 履けなくなる ／ サ 援助機関 ／ シ 提供（寄付）</li>
-              <li>p.45 B 1. (1) <strong>③</strong> ／ (2) <strong>①</strong></li>
-              <li>p.45 Summary：ア 穴 ／ イ 合わない ／ ウ 寄生虫 ／ エ 調節 ／ オ 丈夫 ／ カ 革とゴム ／ キ 上部 ／ ク かかと ／ ケ 少なくとも ／ コ 無料 ／ サ シンプル ／ シ 複雑</li>
+              <li><strong>p.43 B 1.</strong> (1) <strong>①</strong> ／ (2) <strong>③</strong></li>
+              <li><strong>p.43 Summary</strong>：ア 初等教育 ／ イ 就学率 ／ ウ 農村（地方） ／ エ 家にいなければならない ／ オ 公共交通機関 ／ カ 乏しい（不十分） ／ キ 丈夫 ／ ク 未舗装の道 ／ ケ 荒れた小道 ／ コ 履けなくなる ／ サ 援助機関 ／ シ 提供（寄付）</li>
+              <li><strong>p.45 B 1.</strong> (1) <strong>③</strong> ／ (2) <strong>①</strong></li>
+              <li><strong>p.45 Summary</strong>：ア 穴 ／ イ 合わない ／ ウ 寄生虫 ／ エ 調節 ／ オ 丈夫 ／ カ 革とゴム ／ キ 上部 ／ ク かかと ／ ケ 少なくとも ／ コ 無料 ／ サ シンプル ／ シ 複雑</li>
             </ul>
           </div>
         </div>
@@ -674,25 +824,115 @@
           ・<strong>p.65 B 1.(2)</strong>：奴隷制が全土で廃止されたのはいつ？ → <code>(1)</code> ではなく <strong>② Soon after the Civil War ended.</strong>（戦争終了直後）
         </div>
 
-        <h3>✅ 教科書＆ワークブック（p.61・63・65）答え</h3>
-        <div class="qa-box">
-          <button class="qa-toggle">答え・根拠を見る</button>
+        <h3>🏫 教科書 Comprehension</h3>
+        <div class="sub-card">
+          <h4>A. Choose the best answer from ① to ④.</h4>
+          <ol class="q-list">
+            <li>Which statement is true about slavery in the U.S. around 1820?
+              <div class="q-choices">① Black people were bought and sold as slaves. ／ ② A child of slaves was free, not a slave. ／ ③ Slavery was not permitted by law. ／ ④ In the South, slavery had almost been abolished.</div>
+            </li>
+            <li>What gave Harriet the opportunity to escape?
+              <div class="q-choices">① Her harsh working conditions. ／ ② Her owner's death. ／ ③ Her need for a high income. ／ ④ The end of slavery.</div>
+            </li>
+            <li>Why was Harriet lucky in her escape?
+              <div class="q-choices">① She already knew some secret roads to escape to the North. ／ ② Her owner had died, so she would not be taken back to the South. ／ ③ She received support from the "Underground Railroad." ／ ④ She had many friends in the North who helped her escape.</div>
+            </li>
+            <li>Harriet said, "I looked at my hands to see if I was the same person.... I felt like I was in heaven." What do these words indicate?
+              <div class="q-choices">① Harriet felt happy because she had escaped without injury. ／ ② Harriet had gotten a lot of property for free and felt like she was dreaming. ／ ③ Harriet had reached freedom, and she could not believe it was true. ／ ④ Harriet decided to help many black slaves escape from the South.</div>
+            </li>
+            <li>Which statement is true about the "Underground Railroad"?
+              <div class="q-choices">① This group helped many black slaves escape northward by train. ／ ② This group formed a railroad-like system and called slaves "conductors." ／ ③ "Stationmasters" found hiding places for "passengers," who were relayed by "conductors." ／ ④ "Stationmasters," "conductors," and "passengers" traveled together to their destinations.</div>
+            </li>
+            <li>Soon after her successful escape, what was Harriet's biggest concern?
+              <div class="q-choices">① How to save the many slaves left in the South. ／ ② How to abolish slavery in the South. ／ ③ How to hide herself in order to escape capture. ／ ④ How to stop the American Civil War.</div>
+            </li>
+            <li>What happened in the 1860s?
+              <div class="q-choices">① War began because the situation between the North and the South got worse. ／ ② It was impossible to end slavery because the American Civil War broke out. ／ ③ Harriet worked for the Northern army as a conductor during the Civil War. ／ ④ President Lincoln announced the Emancipation Proclamation and the South won the war.</div>
+            </li>
+          </ol>
+
+          <h4>B. Title: Choose the best title for the lesson.</h4>
+          <p style="margin:0 0 10px; font-size:0.88rem; color:var(--muted);">① Harriet Tubman—A Slave Became a Stationmaster ／ ② Harriet Tubman—Great Love for the Family ／ ③ Harriet Tubman—A Woman of Strong Will and Action ／ ④ Harriet Tubman—Fighter in the Northern Army</p>
+
+          <h4>C. Vocabulary: Complete the words in the blanks.</h4>
+          <ol class="q-list">
+            <li>( c<span class="blank">　　</span> ) = a violent situation such as fighting or war</li>
+            <li>( o<span class="blank">　　</span> ) = to treat someone unfairly or cruelly</li>
+            <li>( p<span class="blank">　　</span> ) = things that someone owns</li>
+            <li>( i<span class="blank">　　</span> ) = to become stronger</li>
+            <li>( d<span class="blank">　　</span> ) = changing someone's appearance</li>
+          </ol>
+          <button class="qa-toggle">教科書の答えを見る</button>
           <div class="qa-content">
-            <strong>【教科書 Comprehension】</strong>
             <ul>
-              <li>A：1. <strong>①</strong> ／ 2. <strong>②</strong> ／ 3. <strong>③</strong> ／ 4. <strong>③</strong> ／ 5. <strong>③</strong> ／ 6. <strong>①</strong> ／ 7. <strong>①</strong>（④は「南部が勝った」なので×）</li>
-              <li>B (Title)：<strong>③ Harriet Tubman—A Woman of Strong Will and Action</strong></li>
-              <li>C (Vocabulary)：1. <code>conflict</code> ／ 2. <code>oppress</code> ／ 3. <code>property</code> ／ 4. <code>intensify</code> ／ 5. <code>disguise</code></li>
+              <li><strong>A</strong>：1. <strong>①</strong> ／ 2. <strong>②</strong> ／ 3. <strong>③</strong> ／ 4. <strong>③</strong> ／ 5. <strong>③</strong> ／ 6. <strong>①</strong> ／ 7. <strong>①</strong>（④は「南部が勝った」なので×）</li>
+              <li><strong>B</strong>：<strong>③ Harriet Tubman—A Woman of Strong Will and Action</strong></li>
+              <li><strong>C</strong>：1. <code>conflict</code> ／ 2. <code>oppress</code> ／ 3. <code>property</code> ／ 4. <code>intensify</code> ／ 5. <code>disguise</code></li>
             </ul>
-            <hr style="border-color:var(--border); margin:10px 0;">
-            <strong>【ワークブック p.61・63・65】</strong>
+          </div>
+        </div>
+
+        <h3>📓 ワークブック p.61・63・65</h3>
+        <div class="sub-card">
+          <h4>p.61（[1]〜[3]） B 1. Choose the correct answer.</h4>
+          <ol class="q-list">
+            <li>What is true about the American banknote?
+              <div class="q-choices">① No black woman has appeared on the front of a bill. ／ ② Only black women have appeared on the front of a bill. ／ ③ Several black people have appeared on the front of a bill.</div>
+            </li>
+            <li>Why was Harriet a slave?
+              <div class="q-choices">① Because her family was very poor. ／ ② Because she was sold as a slave. ／ ③ Because her parents were slaves.</div>
+            </li>
+          </ol>
+          <h4>p.61 B 2. Make a summary of this part.</h4>
+          <div class="sum-box">
+            <strong>[1]</strong> アメリカの <span class="blank">ア</span> に <span class="blank">イ</span> の女性を載せる運動が起こっている。＝ハリエット・タブマン<br>
+            <strong>[2]</strong> <span class="blank">ウ</span> 年ごろ、彼女はアメリカ、メリーランド州で <span class="blank">エ</span> の娘として生まれた。当時、彼女が住んでいた地域では、奴隷制は［<span class="blank">オ</span> 違法 ／ 合法］であり、<span class="blank">カ</span> は奴隷として売り買いされていた。<br>
+            <strong>[3]</strong> 1849年、彼女の <span class="blank">キ</span> が死亡したのを機に、<span class="blank">ク</span> に逃げることを決意。<br>
+            〈当時のアメリカ南部と北部〉南部：主な収入源は <span class="blank">ケ</span> で、奴隷制は［<span class="blank">コ</span> 普通のこと ／ 実質的に廃止］。／ 北部：主な収入源は <span class="blank">サ</span> で、奴隷制は［<span class="blank">シ</span> 普通のこと ／ 実質的に廃止］。
+          </div>
+
+          <h4>p.63（[4]・[5]） B 1. Choose the correct answer.</h4>
+          <ol class="q-list">
+            <li>Who helped Harriet escape to the North?
+              <div class="q-choices">① A group of slaves in the South. ／ ② A group of workers for a railroad. ／ ③ A group assisting slaves who wanted to escape.</div>
+            </li>
+            <li>Why was the group known as the "Underground Railroad"?
+              <div class="q-choices">① Because it was organized like a railroad system. ／ ② Because it used a subway to help slaves escape. ／ ③ Because slaves were provided with a place to hide at stations.</div>
+            </li>
+            <li>Who were the "passengers"?
+              <div class="q-choices">① Black people taking trains to the North. ／ ② Slaves escaping from the South. ／ ③ Members of the "Underground Railroad."</div>
+            </li>
+          </ol>
+          <h4>p.63 B 2. Make a summary of this part.</h4>
+          <div class="sum-box">
+            <strong>[4]</strong> 奴隷が <span class="blank">ア</span> に逃げるのは難しかった。捕まると <span class="blank">イ</span> のところに戻され、ひどく <span class="blank">ウ</span>。〈ハリエットの場合〉<span class="blank">エ</span> グループの援助を受け、北部の <span class="blank">オ</span> に逃れた。その結果、彼女は生まれて初めて <span class="blank">カ</span> になり、「<span class="blank">キ</span> にいるようだ」と語った。<br>
+            <strong>[5]</strong> 〈ハリエットを助けたグループ「<span class="blank">ク</span>」〉構成員：<span class="blank">ケ</span> する白人や <span class="blank">コ</span> を含む。奴隷を逃がすシステム：「<span class="blank">サ</span>」は「乗客」を <span class="blank">シ</span> に向かって、ある地域から次の地域に運ぶ。そこで「駅長」が「乗客」に <span class="blank">ス</span> 場所を提供。
+          </div>
+
+          <h4>p.65（[6]〜[8]） B 1. Choose the correct answer.</h4>
+          <ol class="q-list">
+            <li>Why did Harriet become a conductor on the Underground Railroad?
+              <div class="q-choices">① Because she wanted to help slaves escape to the North. ／ ② Because she wanted to visit her hometown. ／ ③ Because she often took trains to help black slaves.</div>
+            </li>
+            <li>When was slavery abolished across the U.S.?
+              <div class="q-choices">① Soon after the Civil War broke out. ／ ② Soon after the Civil War ended. ／ ③ Soon after Harriet passed away.</div>
+            </li>
+          </ol>
+          <h4>p.65 B 2. Make a summary of this part.</h4>
+          <div class="sum-box">
+            <strong>[6]</strong> 〈南部から逃亡後のハリエット〉・南部に残っている奴隷を心配し、「地下鉄道」に <span class="blank">ア</span> として参加。・40歳ごろまでに、<span class="blank">イ</span> 回近く南部に行き、多くの黒人奴隷を助けた。＊多額の <span class="blank">ウ</span> が懸けられたが、彼女は［<span class="blank">エ</span> 一度しか ／ 一度も］見つからなかった。← <span class="blank">オ</span> の達人だったから。<br>
+            <strong>[7]</strong> 1861年 <span class="blank">カ</span> が勃発。ハリエットは料理人や <span class="blank">キ</span> として［<span class="blank">ク</span> 北 ／ 南］軍を支援した。／ 1863年 リンカーン大統領が <span class="blank">ケ</span> を出した。／ 1865年［<span class="blank">コ</span> 北 ／ 南］軍が戦争に勝利し、間もなく奴隷制は全国で <span class="blank">サ</span> された。<br>
+            <strong>[8]</strong> <span class="blank">シ</span> 年 ハリエット没。彼女は生涯、虐げられた <span class="blank">ス</span> の権利のために戦った。
+          </div>
+          <button class="qa-toggle">ワークブックの答えを見る</button>
+          <div class="qa-content">
             <ul>
-              <li>p.61 B 1. (1) <strong>①</strong> ／ (2) <strong>③</strong></li>
-              <li>p.61 Summary：ア 紙幣 ／ イ 黒人 ／ ウ 1820 ／ エ 奴隷 ／ オ 合法 ／ カ 黒人 ／ キ 所有者 ／ ク 北 ／ ケ 農園 ／ コ 普通のこと ／ サ 工業（工場） ／ シ 実質的に廃止</li>
-              <li>p.63 B 1. (1) <strong>③</strong> ／ (2) <strong>①</strong> ／ (3) <strong>②</strong></li>
-              <li>p.63 Summary：ア 北 ／ イ 所有者 ／ ウ 残酷な罰 ／ エ 逃亡奴隷を助ける ／ オ フィラデルフィア ／ カ 自由 ／ キ 天国 ／ ク 地下鉄道 ／ ケ 奴隷制に反対 ／ コ 元奴隷 ／ サ 車掌 ／ シ 北 ／ ス 隠れる（安全な）</li>
-              <li>p.65 B 1. (1) <strong>①</strong> ／ (2) <strong>②</strong></li>
-              <li>p.65 Summary：ア 車掌 ／ イ 20 ／ ウ 懸賞金 ／ エ 一度も ／ オ 変装 ／ カ 南北戦争 ／ キ 看護師 ／ ク 北 ／ ケ 奴隷解放宣言 ／ コ 北 ／ サ 廃止 ／ シ 1913 ／ ス 黒人（や女性）</li>
+              <li><strong>p.61 B 1.</strong> (1) <strong>①</strong> ／ (2) <strong>③</strong></li>
+              <li><strong>p.61 Summary</strong>：ア 紙幣 ／ イ 黒人 ／ ウ 1820 ／ エ 奴隷 ／ オ 合法 ／ カ 黒人 ／ キ 所有者 ／ ク 北 ／ ケ 農園 ／ コ 普通のこと ／ サ 工業（工場） ／ シ 実質的に廃止</li>
+              <li><strong>p.63 B 1.</strong> (1) <strong>③</strong> ／ (2) <strong>①</strong> ／ (3) <strong>②</strong></li>
+              <li><strong>p.63 Summary</strong>：ア 北 ／ イ 所有者 ／ ウ 残酷な罰 ／ エ 逃亡奴隷を助ける ／ オ フィラデルフィア ／ カ 自由 ／ キ 天国 ／ ク 地下鉄道 ／ ケ 奴隷制に反対 ／ コ 元奴隷 ／ サ 車掌 ／ シ 北 ／ ス 隠れる（安全な）</li>
+              <li><strong>p.65 B 1.</strong> (1) <strong>①</strong> ／ (2) <strong>②</strong></li>
+              <li><strong>p.65 Summary</strong>：ア 車掌 ／ イ 20 ／ ウ 懸賞金 ／ エ 一度も ／ オ 変装 ／ カ 南北戦争 ／ キ 看護師 ／ ク 北 ／ ケ 奴隷解放宣言 ／ コ 北 ／ サ 廃止 ／ シ 1913 ／ ス 黒人（や女性）</li>
             </ul>
           </div>
         </div>
