@@ -377,6 +377,50 @@
       font-weight: 700;
       text-align: center;
     }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .vocab-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .vocab-card:hover { border-color: var(--accent); }
+
+    .v-en {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    .v-ja {
+      color: var(--amber);
+      font-size: 0.86rem;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    body.hide-vja .vocab-card:not(.revealed) .v-ja {
+      color: transparent;
+      background: #334155;
+      border-radius: 4px;
+      padding: 0 6px;
+      user-select: none;
+    }
   </style>
 </head>
 <body>
@@ -427,6 +471,15 @@
           <div class="p-footer"><span>開く</span><span>→</span></div>
         </button>
 
+        <button class="portal-card amber" onclick="openTab('vocab')">
+          <div>
+            <div class="p-tag">欄外・ワーク頻出</div>
+            <h2 class="p-title">📖 出そうな単語・熟語集</h2>
+            <p class="p-sub">L11・L18・L22の必須単語＆熟語（意味隠し・タップ確認対応）</p>
+          </div>
+          <div class="p-footer"><span>暗記チェック</span><span>→</span></div>
+        </button>
+
         <button class="portal-card amber" onclick="openTab('quiz')">
           <div>
             <div class="p-tag">直前テスト演習</div>
@@ -465,6 +518,7 @@
           <button class="tab-btn" data-target="l11">L11 美術館</button>
           <button class="tab-btn" data-target="l18">L18 靴</button>
           <button class="tab-btn" data-target="l22">L22 タブマン</button>
+          <button class="tab-btn" data-target="vocab">📖 単語・熟語</button>
           <button class="tab-btn" data-target="quiz">🎯 予想問題45選</button>
           <button class="action-btn secondary" id="toggle-ja">日本語訳を隠す</button>
           <button class="action-btn secondary" id="toggle-all">答えをすべて開く</button>
@@ -938,6 +992,91 @@
         </div>
       </section>
 
+      <!-- 重要単語・熟語 -->
+      <section class="card" data-section="vocab">
+        <div class="sec-header">
+          <div>
+            <h2 class="sec-title">📖 テストに出そうな単語・熟語（L11・L18・L22）</h2>
+            <div class="sec-meta">教科書欄外＋ワークブック単語欄の厳選リスト（タップで個別に意味を表示できます）</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="action-btn secondary" id="toggle-vja">意味を隠す（暗記モード）</button>
+            <label class="check-label"><input type="checkbox" class="done-check" data-id="vocab"> 暗記完了</label>
+          </div>
+        </div>
+
+        <h3>🏛️ Lesson 11（Art on Display）</h3>
+        <div class="vocab-grid">
+          <div class="vocab-card"><span class="v-en">leaflet</span><span class="v-ja">パンフレット、ちらし</span></div>
+          <div class="vocab-card"><span class="v-en">current</span><span class="v-ja">現在の</span></div>
+          <div class="vocab-card"><span class="v-en">exhibition</span><span class="v-ja">展覧会、展示会</span></div>
+          <div class="vocab-card"><span class="v-en">witness</span><span class="v-ja">目撃者</span></div>
+          <div class="vocab-card"><span class="v-en">upcoming</span><span class="v-ja">今度の、間もなくの</span></div>
+          <div class="vocab-card"><span class="v-en">permanent</span><span class="v-ja">常設の、永久の</span></div>
+          <div class="vocab-card"><span class="v-en">decoration / ornament</span><span class="v-ja">装飾品、飾り</span></div>
+          <div class="vocab-card"><span class="v-en">handicraft</span><span class="v-ja">工芸品</span></div>
+          <div class="vocab-card"><span class="v-en">admission</span><span class="v-ja">入場料、入場</span></div>
+          <div class="vocab-card"><span class="v-en">accompany</span><span class="v-ja">〜に同行する（同伴する）</span></div>
+          <div class="vocab-card"><span class="v-en">photography</span><span class="v-ja">写真撮影</span></div>
+          <div class="vocab-card"><span class="v-en">permit</span><span class="v-ja">〜を許可する</span></div>
+          <div class="vocab-card"><span class="v-en">lighting</span><span class="v-ja">照明</span></div>
+        </div>
+
+        <h3>👟 Lesson 18（The Shoe That Grows）</h3>
+        <div class="vocab-grid">
+          <div class="vocab-card"><span class="v-en">get out of ~</span><span class="v-ja">〜から抜け出す</span></div>
+          <div class="vocab-card"><span class="v-en">primary education</span><span class="v-ja">初等教育</span></div>
+          <div class="vocab-card"><span class="v-en">free of charge / for free</span><span class="v-ja">無料で</span></div>
+          <div class="vocab-card"><span class="v-en">attendance</span><span class="v-ja">出席（率）</span></div>
+          <div class="vocab-card"><span class="v-en">rural</span><span class="v-ja">田舎の、農村の</span></div>
+          <div class="vocab-card"><span class="v-en">get to ~</span><span class="v-ja">〜に着く、たどり着く</span></div>
+          <div class="vocab-card"><span class="v-en">unpaved</span><span class="v-ja">舗装されていない</span></div>
+          <div class="vocab-card"><span class="v-en">rough trail</span><span class="v-ja">荒れた小道</span></div>
+          <div class="vocab-card"><span class="v-en">grow out of ~</span><span class="v-ja">成長して〜が合わなくなる</span></div>
+          <div class="vocab-card"><span class="v-en">aid agency</span><span class="v-ja">援助機関、救済機関</span></div>
+          <div class="vocab-card"><span class="v-en">on a visit to ~</span><span class="v-ja">〜を訪問して</span></div>
+          <div class="vocab-card"><span class="v-en">pastor</span><span class="v-ja">牧師</span></div>
+          <div class="vocab-card"><span class="v-en">ill-fitting</span><span class="v-ja">足に合っていない</span></div>
+          <div class="vocab-card"><span class="v-en">parasite</span><span class="v-ja">寄生虫</span></div>
+          <div class="vocab-card"><span class="v-en">rob A of B</span><span class="v-ja">AからBを奪う</span></div>
+          <div class="vocab-card"><span class="v-en">adjust / adjustable</span><span class="v-ja">調節する / 調節可能な</span></div>
+          <div class="vocab-card"><span class="v-en">a kind of ~</span><span class="v-ja">一種の〜</span></div>
+          <div class="vocab-card"><span class="v-en">leather / rubber</span><span class="v-ja">革 / ゴム</span></div>
+          <div class="vocab-card"><span class="v-en">strap / heel</span><span class="v-ja">ストラップ / かかと</span></div>
+          <div class="vocab-card"><span class="v-en">ease</span><span class="v-ja">和らげる、軽減する</span></div>
+          <div class="vocab-card"><span class="v-en">complex</span><span class="v-ja">複雑な</span></div>
+          <div class="vocab-card"><span class="v-en">surely</span><span class="v-ja">きっと、確実に</span></div>
+        </div>
+
+        <h3>✊ Lesson 22（Harriet Tubman）</h3>
+        <div class="vocab-grid">
+          <div class="vocab-card"><span class="v-en">historical</span><span class="v-ja">歴史上の、歴史的な</span></div>
+          <div class="vocab-card"><span class="v-en">banknote / bill</span><span class="v-ja">紙幣</span></div>
+          <div class="vocab-card"><span class="v-en">campaign</span><span class="v-ja">運動、キャンペーン</span></div>
+          <div class="vocab-card"><span class="v-en">slave / slavery</span><span class="v-ja">奴隷 / 奴隷制</span></div>
+          <div class="vocab-card"><span class="v-en">legal</span><span class="v-ja">合法の</span></div>
+          <div class="vocab-card"><span class="v-en">harsh</span><span class="v-ja">過酷な、厳しい</span></div>
+          <div class="vocab-card"><span class="v-en">property</span><span class="v-ja">財産、所有物</span></div>
+          <div class="vocab-card"><span class="v-en">plantation</span><span class="v-ja">大農園</span></div>
+          <div class="vocab-card"><span class="v-en">income</span><span class="v-ja">収入</span></div>
+          <div class="vocab-card"><span class="v-en">virtually</span><span class="v-ja">実質的に、事実上</span></div>
+          <div class="vocab-card"><span class="v-en">abolish</span><span class="v-ja">廃止する</span></div>
+          <div class="vocab-card"><span class="v-en">cruelly / punish</span><span class="v-ja">残酷に / 罰する</span></div>
+          <div class="vocab-card"><span class="v-en">assist</span><span class="v-ja">援助する、助ける</span></div>
+          <div class="vocab-card"><span class="v-en">for the first time</span><span class="v-ja">初めて</span></div>
+          <div class="vocab-card"><span class="v-en">opposed to ~</span><span class="v-ja">〜に反対している</span></div>
+          <div class="vocab-card"><span class="v-en">conductor / stationmaster</span><span class="v-ja">車掌 / 駅長</span></div>
+          <div class="vocab-card"><span class="v-en">northward</span><span class="v-ja">北へ向かって</span></div>
+          <div class="vocab-card"><span class="v-en">reward / capture</span><span class="v-ja">懸賞金 / 逮捕・捕獲</span></div>
+          <div class="vocab-card"><span class="v-en">disguise</span><span class="v-ja">変装</span></div>
+          <div class="vocab-card"><span class="v-en">conflict</span><span class="v-ja">対立、紛争</span></div>
+          <div class="vocab-card"><span class="v-en">intensify</span><span class="v-ja">激化する、強まる</span></div>
+          <div class="vocab-card"><span class="v-en">break out</span><span class="v-ja">勃発する</span></div>
+          <div class="vocab-card"><span class="v-en">Emancipation Proclamation</span><span class="v-ja">奴隷解放宣言</span></div>
+          <div class="vocab-card"><span class="v-en">oppressed</span><span class="v-ja">虐げられた、抑圧された</span></div>
+        </div>
+      </section>
+
       <!-- 予想問題45選 -->
       <section class="card" data-section="quiz">
         <div class="sec-header">
@@ -1039,6 +1178,18 @@
       jaHidden = !jaHidden;
       document.body.classList.toggle('hide-ja', jaHidden);
       e.target.textContent = jaHidden ? '日本語訳を表示' : '日本語訳を隠す';
+    });
+
+    let vjaHidden = false;
+    document.getElementById('toggle-vja').addEventListener('click', e => {
+      vjaHidden = !vjaHidden;
+      document.body.classList.toggle('hide-vja', vjaHidden);
+      document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('revealed'));
+      e.target.textContent = vjaHidden ? '意味をすべて表示' : '意味を隠す（暗記モード）';
+    });
+
+    document.querySelectorAll('.vocab-card').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('revealed'));
     });
 
     let allOpen = false;
